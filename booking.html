@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бронирование — Aroma</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<a class="logo" href="index.html">AROMA<span>.</span></a>
+<nav>
+<a href="index.html">Главная</a>
+<a href="menu.html">Меню</a>
+<a href="about.html">О нас</a>
+<a class="active" href="booking.html">Бронь</a>
+<a href="contacts.html">Контакты</a>
+</nav>
+</header>
+
+<section class="page-heading">
+<p class="subtitle">ЖДЁМ ВАС В ГОСТИ</p>
+<h1>Бронирование столика</h1>
+<p>Заполните форму, чтобы забронировать место</p>
+</section>
+
+<section class="section">
+<div class="booking-box">
+<form id="bookingForm">
+<label>Ваше имя</label>
+<input type="text" name="name" placeholder="Введите имя" required>
+
+<label>Телефон</label>
+<input type="tel" name="phone" placeholder="+7 (999) 123-45-67" required>
+
+<label>Дата посещения</label>
+<input type="date" id="bookingDate" name="booking_date" required>
+
+<label>Время</label>
+<input type="time" name="booking_time" required>
+
+<label>Количество гостей</label>
+<select name="guests" required>
+<option value="">Выберите количество</option>
+<option>1 человек</option>
+<option>2 человека</option>
+<option>3 человека</option>
+<option>4 человека</option>
+<option>5 человек</option>
+<option>6 человек</option>
+</select>
+
+<label>Дополнительные пожелания</label>
+<textarea name="comment" placeholder="Ваш комментарий..."></textarea>
+
+<button type="submit" class="btn">Забронировать столик</button>
+<p id="formMessage"></p>
+</form>
+</div>
+
+<div class="rules">
+<h2>Правила бронирования</h2>
+<p>• Заполните все обязательные поля формы.</p>
+<p>• Укажите корректный номер телефона.</p>
+<p>• Выберите удобную дату и время посещения.</p>
+<p>• После отправки заявки дождитесь подтверждения.</p>
+</div>
+</section>
+
+<footer>© 2026 AROMA COFFEE</footer>
+<script src="script.js"></script>
+</body>
+</html>
