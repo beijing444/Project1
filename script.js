@@ -21,7 +21,7 @@ if (bookingForm) {
     formMessage.textContent = 'Отправляем заявку...';
 
     try {
-      const response = await fetch('/api/bookings', {
+      const response = await fetch('/bookings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(booking)
