@@ -5,26 +5,35 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from datetime import date, time
+import psycopg2
 import re
+from decimal import Decimal
+from typing import Optional
 
 app = FastAPI()
+
+conn = psycopg2.connect(dbname="Cofee_base", user="postgres", password="1234", host="localhost", port="5432")
+print("Подключено")
 
 BASE_DIR = Path(__file__).resolve().parent
 app.mount("/css",StaticFiles(directory= BASE_DIR/"css"), name="css")
 
 class CreateMenu(BaseModel): # класс создан чтобы была возможность работать с ручкой пост
     name:str
-    description:str
-    price:int
-    category:str
+    description:Optional[str]
+    price:Decimal
+    image_url:Optional[str]
+    category: str
+    stock:int = 0
+
 
 class CreateBooking(BaseModel):
-    name: str
-    phone: str
+    name:str
+    phone:str
     booking_date: date
     booking_time: time
     quantity: int
-    description: str
+    description:str
 
 @app.get("/script.js")
 def get_script():
@@ -69,9 +78,51 @@ def add_booking(booking: CreateBooking):
     return {"message": (f"спасибо что выбрали нас, {booking.name}", f"ваша бронь на {booking.booking_date} в {booking.booking_time}")}
 
 
-@app.post("/menu", tags=["post"])# ручка которая позваляет обновлять меню добавляя новые данные
+
+
+@app.post("/api/menu", tags=["post"])
 def add_menu(menu: CreateMenu):
-    return {"message": "Меню обновлено", "item": menu}
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("""
+            INSERT INTO products (name, description, price, image_url,category,stock)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            RETURNING id, name, description, price, image_url, category, stock
+        """, (
+            menu.name,
+            menu.description,
+            menu.price,
+            menu.image_url,
+            menu.category,
+            menu.stock
+        ))
+
+        product = cursor.fetchone()
+        conn.commit()
+
+        return {
+            "message": "Товар успешно добавлен",
+            "product": {
+                "id": product[0],
+                "name": product[1],
+                "description": product[2],
+                "price": product[3],
+                "image_url": product[4],
+                "category": product[5],
+                "stock": product[6]
+            }
+        }
+
+    except Exception as error:
+        conn.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Ошибка базы данных: {error}"
+        )
+
+    finally:
+        cursor.close()
 
 
 #конструкция для запуска напрямую можно и через цмд запускать
