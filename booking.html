@@ -40,18 +40,22 @@
 <input type="time" name="booking_time" required>
 
 <label>Количество гостей</label>
-<select name="guests" required>
+<select name="quantity" required>
 <option value="">Выберите количество</option>
-<option>1 человек</option>
-<option>2 человека</option>
-<option>3 человека</option>
-<option>4 человека</option>
-<option>5 человек</option>
-<option>6 человек</option>
+<option value="1">1 человек</option>
+<option value="2">2 человека</option>
+<option value="3">3 человека</option>
+<option value="4">4 человека</option>
+<option value="5">5 человек</option>
+<option value="6">6 человек</option>
+<option value="7">7 человек</option>
+<option value="8">8 человек</option>
+<option value="9">9 человек</option>
+<option value="10">10 человек</option>
 </select>
 
 <label>Дополнительные пожелания</label>
-<textarea name="comment" placeholder="Ваш комментарий..."></textarea>
+<textarea name="description" placeholder="Ваш комментарий..." maxlength="200"></textarea>
 
 <button type="submit" class="btn">Забронировать столик</button>
 <p id="formMessage"></p>
