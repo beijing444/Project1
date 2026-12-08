@@ -3,12 +3,12 @@ from fastapi import FastAPI, HTTPException
 import uvicorn
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
-from datetime import date, time
 import psycopg2
 import re
 from decimal import Decimal
 from typing import Optional
+from datetime import date, time, datetime
+from pydantic import BaseModel, field_validator
 
 app = FastAPI()
 
@@ -17,6 +17,8 @@ print("Подключено")
 
 BASE_DIR = Path(__file__).resolve().parent
 app.mount("/css",StaticFiles(directory= BASE_DIR/"css"), name="css")
+
+
 
 class CreateMenu(BaseModel): # класс создан чтобы была возможность работать с ручкой пост
     name:str
@@ -34,6 +36,15 @@ class CreateBooking(BaseModel):
     booking_time: time
     quantity: int
     description:str
+
+    @field_validator("booking_time", mode="before")
+    @classmethod
+    def parse_booking_time(cls, value):
+        if isinstance(value, str):
+            return time.fromisoformat(
+                value.replace("Z", "+00:00")
+            ).replace(tzinfo=None, microsecond=0)
+        return value.replace(microsecond=0)
 
 @app.get("/script.js")
 def get_script():
@@ -56,6 +67,8 @@ def about():
 @app.get("/booking", tags=["get"])
 def booking():
     return FileResponse(BASE_DIR/"booking.html")
+
+
 @app.post("/booking", tags=["post"]) # пост ручка для заявок + валидация
 def add_booking(booking: CreateBooking):
     if booking.booking_date < date.today():
@@ -75,9 +88,40 @@ def add_booking(booking: CreateBooking):
     if not re.fullmatch(pattern, booking.phone):
         raise HTTPException(status_code=400, detail="Номер должен быть в формате +79991234567")
 
-    return {"message": (f"спасибо что выбрали нас, {booking.name}", f"ваша бронь на {booking.booking_date} в {booking.booking_time}")}
+    cursor = conn.cursor()
 
+    try:
+        cursor.execute("""
+               INSERT INTO bookings
+               (name, phone, booking_date, booking_time, quantity, description)
+               VALUES (%s, %s, %s, %s, %s, %s)
+               RETURNING id
+           """, (
+            booking.name,
+            booking.phone,
+            booking.booking_date,
+            booking.booking_time,
+            booking.quantity,
+            booking.description
+        ))
 
+        booking_id = cursor.fetchone()[0]
+        conn.commit()
+
+        return {
+            "message": "Бронирование успешно создано",
+            "booking_id": booking_id
+        }
+
+    except Exception as error:
+        conn.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail=f"Ошибка базы данных: {error}"
+        )
+
+    finally:
+        cursor.close()
 
 
 @app.post("/api/menu", tags=["post"])
