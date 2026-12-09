@@ -9,8 +9,8 @@
 2. Переход в директорию Project1
 ```cd Project1```
 3. Установка зависимостей
-``` pip install fastapi[standard]```
-``` pip install uvicorn```
+```pip install -r requirements.txt```
+
 4. Как запустить приложение
 - вы можете использовать конструкцию ``` if __name__ == ("__main__") uvicorn.run(main:app, reload=True)``` и запускать через run
 - либо запускать через cmd в python ``` fastapi dev main.py```
