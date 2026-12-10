@@ -79,8 +79,33 @@ async function loadPublicMenu() {
       grouped[cat].push(p);
     }
 
-    let html = '';
-    for (const [category, items] of Object.entries(grouped)) {
+    const filters = document.getElementById('menuFilters');
+    if (filters) {
+      const categories = Object.keys(grouped);
+      const categoryFilter = document.getElementById('categoryFilter');
+      if (categoryFilter) {
+        categoryFilter.innerHTML = '<option value="Все">Все категории</option>' +
+          categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('');
+        categoryFilter.addEventListener('change', () => {
+          renderPublicMenu(categoryFilter.value === 'Все'
+            ? products
+            : products.filter((item) => (item.category || 'Другое') === categoryFilter.value));
+        });
+      }
+    }
+
+    renderPublicMenu(products);
+
+    function renderPublicMenu(items) {
+      const filteredGrouped = {};
+      for (const item of items) {
+        const category = item.category || 'Другое';
+        if (!filteredGrouped[category]) filteredGrouped[category] = [];
+        filteredGrouped[category].push(item);
+      }
+
+      let html = '';
+      for (const [category, items] of Object.entries(filteredGrouped)) {
       html += `<h2>${escapeHtml(category)}</h2><div class="cards">`;
       for (const item of items) {
         const img = item.image_url && item.image_url.trim()
@@ -96,8 +121,9 @@ async function loadPublicMenu() {
         `;
       }
       html += '</div>';
+      }
+      container.innerHTML = html || '<p>В этой категории пока нет товаров.</p>';
     }
-    container.innerHTML = html;
   } catch (err) {
     container.innerHTML = `<p>Ошибка загрузки меню: ${escapeHtml(err.message)}</p>`;
   }
@@ -207,43 +233,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (adminForm) {
     adminForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById('adminMsg');
-      const id = document.getElementById('productId').value;
-      const payload = {
-        name: document.getElementById('name').value.trim(),
-        category: document.getElementById('category').value.trim(),
-        price: document.getElementById('price').value,
-        stock: parseInt(document.getElementById('stock').value || '0', 10),
-        image_url: document.getElementById('image_url').value.trim() || null,
-        description: document.getElementById('description').value.trim() || null,
-      };
+        e.preventDefault();
 
-      try {
-        let res;
-        if (id) {
-          res = await fetch('/api/menu/' + id, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-        } else {
-          res = await fetch('/api/menu', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-        }
-        const result = await res.json();
-        if (!res.ok) throw new Error(result.detail || 'Ошибка сохранения');
-        if (msg) msg.textContent = result.message || 'Сохранено';
-        resetAdminForm();
-        await loadAdminProducts();
-      } catch (err) {
-        if (msg) msg.textContent = 'Ошибка: ' + err.message;
-      }
+        const msg = document.getElementById('adminMsg');
+        const id = document.getElementById('productId').value;
+
+  const payload = {
+    name: document.getElementById('name').value.trim(),
+    category: document.getElementById('category').value.trim(),
+    price: Number(document.getElementById('price').value),
+    stock: Number(document.getElementById('stock').value || 0),
+    image_url: document.getElementById('image_url').value.trim() || null,
+    description: document.getElementById('description').value.trim() || null
+  };
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  msg.textContent = 'Сохранение...';
+
+  try {
+    const url = id ? `/api/menu/${id}` : '/api/menu';
+    const method = id ? 'PUT' : 'POST';
+
+    const response = await fetch(url, {
+      method,
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
     });
 
-    loadAdminProducts();
+    const result = await response.json();
+
+    if (!response.ok) {
+      const errorText = Array.isArray(result.detail)
+        ? result.detail.map(error => error.msg).join(', ')
+        : result.detail || 'Ошибка сохранения';
+
+      throw new Error(errorText);
+    }
+
+    msg.textContent = result.message || 'Товар успешно сохранён';
+
+    resetAdminForm();
+    await loadAdminProducts();
+
+    msg.textContent = 'Товар успешно сохранён';
+  } catch (error) {
+    console.error('Ошибка сохранения:', error);
+    msg.textContent = 'Ошибка: ' + error.message;
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
   }
 });

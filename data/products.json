@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Давид",
+    "description": null,
+    "price": 120.0,
+    "image_url": "https://i.pinimg.com/736x/5f/43/3f/5f433f9235d1bdb272066e81e6e3edb7.jpg",
+    "category": "Давид",
+    "stock": 123
+  },
+  {
+    "id": 2,
+    "name": "Егор",
+    "description": null,
+    "price": 123.0,
+    "image_url": "https://i.pinimg.com/736x/21/74/f1/2174f15a4a8f6edae8785ea6d07998e6.jpg",
+    "category": "Егор",
+    "stock": 123
+  }
+]
