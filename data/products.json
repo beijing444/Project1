@@ -16,5 +16,14 @@
     "image_url": "https://i.pinimg.com/736x/21/74/f1/2174f15a4a8f6edae8785ea6d07998e6.jpg",
     "category": "Егор",
     "stock": 123
+  },
+  {
+    "id": 3,
+    "name": "Некит",
+    "description": null,
+    "price": 123.0,
+    "image_url": "https://i.pinimg.com/736x/a9/ad/0e/a9ad0e192bd7574f7aff38cfd903222e.jpg",
+    "category": "Егор",
+    "stock": 1
   }
 ]

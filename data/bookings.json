@@ -7,5 +7,14 @@
     "booking_time": "17:36:00",
     "quantity": 10,
     "description": "йуйкйк"
+  },
+  {
+    "id": 2,
+    "name": "Никита",
+    "phone": "+78985201302",
+    "booking_date": "2026-12-10",
+    "booking_time": "19:00:00",
+    "quantity": 2,
+    "description": ""
   }
 ]
