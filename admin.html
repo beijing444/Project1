@@ -3,52 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Админ-панель — Меню</title>
-<link rel="stylesheet" href="css/style.css?v=4">
-<style>
-  .admin-wrap { max-width: 1100px; margin: 0 auto; }
-  .admin-form { background: #fffdf8; padding: 26px; border: 1px solid rgba(63, 107, 83, .16); border-radius: 22px; box-shadow: 0 8px 24px rgba(38, 64, 49, .06); text-align: left; margin-bottom: 24px; }
-  .admin-form h2 { margin-bottom: 16px; }
-  .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-  .admin-grid .full { grid-column: 1 / -1; }
-  .admin-grid label { margin-top: 0; }
-  .admin-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-  .muted { color: #64746a; font-size: 13px; }
-  .table-wrap { overflow-x: auto; background: #fffdf8; border: 1px solid rgba(63, 107, 83, .16); border-radius: 18px; box-shadow: 0 8px 24px rgba(38, 64, 49, .06); }
-  table { width: 100%; border-collapse: collapse; min-width: 760px; }
-  th, td { padding: 12px 14px; border-bottom: 1px solid #edf0e8; text-align: left; vertical-align: top; }
-  th { background: #e9efe4; color: #1f372c; font-size: 12px; letter-spacing: .4px; text-transform: uppercase; }
-  .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .btn-small { padding: 8px 14px; font-size: 11px; }
-  .btn-danger { background: #8b3a2a; }
-  .btn-danger:hover { background: #6f2f23; }
-  .msg { margin-top: 10px; }
-</style>
+<title>Админ-панель — Кофейня Зёрнышко</title>
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<header>
-<a class="logo" href="/">Зернышко<span>.</span></a>
-<nav>
-<a href="/">Главная</a>
-<a href="/menu">Меню</a>
-<a href="/about">О нас</a>
-<a href="/booking">Бронь</a>
-<a href="/contacts">Контакты</a>
-<a class="active" href="/admin">Админ</a>
-</nav>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Кофейня Зёрнышко — на главную">
+    <img src="images/logo.svg" alt="Логотип кофейни Зёрнышко" width="42" height="42">
+    <span class="logo-text">Зёрнышко<span class="logo-dot">.</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="booking.html">Бронь</a>
+    <a href="contacts.html">Контакты</a>
+    <a class="active" href="admin.html" aria-current="page">Админ</a>
+  </nav>
 </header>
 
+<main>
 <section class="page-heading">
 <p class="subtitle">АДМИН-ПАНЕЛЬ</p>
 <h1>Управление сайтом</h1>
-<p class="muted">Редактируйте страницы сайта и товары меню — данные сохраняются в БД.</p>
+<p class="muted">Редактируйте страницы сайта и товары меню — данные сохраняются в файлах проекта.</p>
 </section>
 
 <section class="section">
 <div class="admin-wrap">
   <div class="admin-form">
     <h2>Редактор страниц</h2>
-    <p class="muted" style="margin-bottom: 14px;">Выберите страницу и измените тексты. После сохранения изменения сразу появятся на сайте.</p>
+    <p class="muted admin-note">Выберите страницу и измените тексты. После сохранения изменения сразу появятся на сайте.</p>
     <form id="contentForm">
       <label for="contentPage">Страница</label>
       <select id="contentPage">
@@ -58,7 +46,7 @@
         <option value="booking">Бронь</option>
         <option value="contacts">Контакты</option>
       </select>
-      <div class="admin-grid" id="contentFields" style="margin-top: 16px;"><p class="muted">Загрузка…</p></div>
+      <div class="admin-grid admin-fields" id="contentFields"><p class="muted">Загрузка…</p></div>
       <div class="admin-actions">
         <button class="btn" type="submit">Сохранить страницу</button>
         <button class="btn btn-small" type="button" id="contentReset">Отменить изменения</button>
@@ -78,7 +66,7 @@
         </div>
         <div>
           <label for="category">Категория *</label>
-          <input id="category" name="category" type="text" placeholder="Кофе / Чай / ..." required>
+          <input id="category" name="category" type="text" placeholder="Кофе / Чай / Десерты / Завтраки" required>
         </div>
         <div>
           <label for="price">Цена (₽) *</label>
@@ -90,7 +78,7 @@
         </div>
         <div>
           <label for="image_url">URL картинки</label>
-          <input id="image_url" name="image_url" type="text" placeholder="https://...">
+          <input id="image_url" name="image_url" type="text" placeholder="images/menu/...">
         </div>
       </div>
       <div>
@@ -105,7 +93,7 @@
     </form>
   </div>
 
-  <h2 style="text-align:left; margin-bottom:12px;">Товары в БД</h2>
+  <h2 class="admin-table-title">Товары в БД</h2>
   <div class="table-wrap">
     <table>
       <thead>
@@ -124,8 +112,17 @@
   </div>
 </div>
 </section>
+</main>
 
-<footer>© 2026 Зернышко</footer>
-<script src="script.js?v=6"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 Кофейня «Зёрнышко»</p>
+    <p>Москва, ул. Примерная, 12 · <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+    <p>Ежедневно с 09:00 до 22:00</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<script src="js/script.js?v=9"></script>
 </body>
 </html>
