@@ -10,6 +10,8 @@
   .admin-form { background: #fffdf8; padding: 26px; border: 1px solid rgba(63, 107, 83, .16); border-radius: 22px; box-shadow: 0 8px 24px rgba(38, 64, 49, .06); text-align: left; margin-bottom: 24px; }
   .admin-form h2 { margin-bottom: 16px; }
   .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .admin-grid .full { grid-column: 1 / -1; }
+  .admin-grid label { margin-top: 0; }
   .admin-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
   .muted { color: #64746a; font-size: 13px; }
   .table-wrap { overflow-x: auto; background: #fffdf8; border: 1px solid rgba(63, 107, 83, .16); border-radius: 18px; box-shadow: 0 8px 24px rgba(38, 64, 49, .06); }
@@ -38,12 +40,33 @@
 
 <section class="page-heading">
 <p class="subtitle">АДМИН-ПАНЕЛЬ</p>
-<h1>Управление меню</h1>
-<p class="muted">Добавляйте, редактируйте и удаляйте товары (данные сохраняются в БД).</p>
+<h1>Управление сайтом</h1>
+<p class="muted">Редактируйте страницы сайта и товары меню — данные сохраняются в БД.</p>
 </section>
 
 <section class="section">
 <div class="admin-wrap">
+  <div class="admin-form">
+    <h2>Редактор страниц</h2>
+    <p class="muted" style="margin-bottom: 14px;">Выберите страницу и измените тексты. После сохранения изменения сразу появятся на сайте.</p>
+    <form id="contentForm">
+      <label for="contentPage">Страница</label>
+      <select id="contentPage">
+        <option value="home">Главная</option>
+        <option value="menu">Меню (заголовок)</option>
+        <option value="about">О нас</option>
+        <option value="booking">Бронь</option>
+        <option value="contacts">Контакты</option>
+      </select>
+      <div class="admin-grid" id="contentFields" style="margin-top: 16px;"><p class="muted">Загрузка…</p></div>
+      <div class="admin-actions">
+        <button class="btn" type="submit">Сохранить страницу</button>
+        <button class="btn btn-small" type="button" id="contentReset">Отменить изменения</button>
+      </div>
+      <p class="muted msg" id="contentMsg"></p>
+    </form>
+  </div>
+
   <div class="admin-form">
     <h2 id="formTitle">Добавить товар</h2>
     <form id="menuAdminForm">
@@ -103,6 +126,6 @@
 </section>
 
 <footer>© 2026 Зернышко</footer>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

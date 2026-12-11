@@ -25,5 +25,14 @@
     "image_url": "https://i.pinimg.com/736x/a9/ad/0e/a9ad0e192bd7574f7aff38cfd903222e.jpg",
     "category": "Егор",
     "stock": 1
+  },
+  {
+    "id": 4,
+    "name": "Вадим",
+    "description": null,
+    "price": 123.0,
+    "image_url": "https://i.pinimg.com/1200x/59/23/98/59239864777628b06ea898add2f5062f.jpg",
+    "category": "Давид",
+    "stock": 1
   }
 ]

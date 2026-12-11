@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import date, time, datetime
 from decimal import Decimal
 from threading import Lock
-from typing import Optional
+from typing import Optional, Dict, Any
 import json, re
 import uvicorn
 from fastapi import FastAPI, HTTPException
@@ -15,6 +15,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 PRODUCTS_FILE = DATA_DIR / "products.json"
 BOOKINGS_FILE = DATA_DIR / "bookings.json"
+CONTENT_FILE = DATA_DIR / "content.json"
 JSON_LOCK = Lock()
 DATA_DIR.mkdir(exist_ok=True)
 
@@ -29,6 +30,16 @@ def write_json(path, data):
     tmp.replace(path)
 
 def next_id(items): return max((int(x.get("id", 0)) for x in items), default=0) + 1
+
+def read_content():
+    if not CONTENT_FILE.exists(): return {}
+    try: return json.loads(CONTENT_FILE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e: raise HTTPException(500, f"Ошибка JSON-файла {CONTENT_FILE.name}: {e}")
+
+def write_content(data):
+    tmp = CONTENT_FILE.with_suffix(CONTENT_FILE.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(CONTENT_FILE)
 
 class CreateMenu(BaseModel):
     name: str
@@ -149,5 +160,31 @@ def delete_menu(product_id: int):
         if len(new_data) == len(data): raise HTTPException(404, "Товар не найден")
         write_json(PRODUCTS_FILE, new_data)
     return {"message": "Товар удалён"}
+
+@app.get("/api/content")
+def get_content():
+    with JSON_LOCK: return read_content()
+
+@app.get("/api/content/{page}")
+def get_page_content(page: str):
+    with JSON_LOCK: data = read_content()
+    if page not in data: raise HTTPException(404, "Страница не найдена")
+    return data[page]
+
+@app.put("/api/content/{page}")
+def update_page_content(page: str, payload: Dict[str, Any]):
+    with JSON_LOCK:
+        data = read_content()
+        if page not in data: raise HTTPException(404, "Страница не найдена")
+        if not isinstance(payload, dict): raise HTTPException(400, "Некорректный формат")
+        current = data[page] if isinstance(data[page], dict) else {}
+        for k, v in payload.items():
+            if not isinstance(k, str) or k not in current: continue
+            if v is None: current[k] = ""
+            elif isinstance(v, (str, int, float, bool)): current[k] = str(v) if not isinstance(v, str) else v
+            else: raise HTTPException(400, f"Некорректное значение для {k}")
+        data[page] = current
+        write_content(data)
+    return {"message": "Контент страницы обновлён", "page": page, "content": data[page]}
 
 if __name__ == "__main__": uvicorn.run("main:app", port=8088, reload=True)

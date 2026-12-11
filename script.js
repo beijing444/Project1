@@ -224,8 +224,170 @@ function escapeHtml(str) {
     .replaceAll("'", '&#039;');
 }
 
+// ---------- Редактируемый контент страниц ----------
+
+const CONTENT_PAGE_KEY = (() => {
+  const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+  const file = path.split('/').pop();
+  if (!file || file === 'index' || file === 'index.html') return 'home';
+  const key = file.replace(/\.html$/, '');
+  return ['menu', 'about', 'booking', 'contacts'].includes(key) ? key : null;
+})();
+
+function applySiteContent(data) {
+  document.querySelectorAll('[data-content]').forEach((el) => {
+    const key = el.dataset.content;
+    if (data[key] !== undefined && data[key] !== null) el.textContent = data[key];
+  });
+  document.querySelectorAll('[data-content-html]').forEach((el) => {
+    const key = el.dataset.contentHtml;
+    if (data[key] !== undefined && data[key] !== null) el.innerHTML = data[key];
+  });
+  document.querySelectorAll('[data-content-href]').forEach((el) => {
+    const key = el.dataset.contentHref;
+    if (data[key]) el.setAttribute('href', data[key]);
+  });
+  document.querySelectorAll('[data-content-src]').forEach((el) => {
+    const key = el.dataset.contentSrc;
+    if (data[key]) el.setAttribute('src', data[key]);
+  });
+}
+
+async function loadSiteContent() {
+  if (!CONTENT_PAGE_KEY) return;
+  try {
+    const res = await fetch('/api/content/' + CONTENT_PAGE_KEY);
+    if (!res.ok) return;
+    applySiteContent(await res.json());
+  } catch {
+    /* статический предпросмотр без сервера — остаются тексты по умолчанию */
+  }
+}
+
+const FIELD_LABELS = {
+  hero_subtitle: 'Надзаголовок первого экрана',
+  hero_title: 'Заголовок первого экрана (можно <br>)',
+  hero_text: 'Текст под заголовком',
+  hero_button: 'Текст кнопки',
+  advantages_subtitle: 'Надзаголовок блока «Почему мы»',
+  advantages_title: 'Заголовок блока преимуществ',
+  adv1_emoji: 'Преимущество 1 — эмодзи',
+  adv1_title: 'Преимущество 1 — заголовок',
+  adv1_text: 'Преимущество 1 — текст',
+  adv2_emoji: 'Преимущество 2 — эмодзи',
+  adv2_title: 'Преимущество 2 — заголовок',
+  adv2_text: 'Преимущество 2 — текст',
+  adv3_emoji: 'Преимущество 3 — эмодзи',
+  adv3_title: 'Преимущество 3 — заголовок',
+  adv3_text: 'Преимущество 3 — текст',
+  banner_title: 'Заголовок зелёного баннера',
+  banner_button: 'Кнопка баннера',
+  page_subtitle: 'Надзаголовок страницы',
+  page_title: 'Заголовок страницы',
+  page_desc: 'Описание страницы',
+  about_image: 'Фото кофейни (URL)',
+  about_title: 'Заголовок «Наша кофейня»',
+  about_p1: 'Абзац 1',
+  about_p2: 'Абзац 2',
+  team_subtitle: 'Надзаголовок команды',
+  team_title: 'Заголовок команды',
+  team1_image: 'Сотрудник 1 — фото (URL)',
+  team1_name: 'Сотрудник 1 — имя',
+  team1_role: 'Сотрудник 1 — должность',
+  team2_image: 'Сотрудник 2 — фото (URL)',
+  team2_name: 'Сотрудник 2 — имя',
+  team2_role: 'Сотрудник 2 — должность',
+  team3_image: 'Сотрудник 3 — фото (URL)',
+  team3_name: 'Сотрудник 3 — имя',
+  team3_role: 'Сотрудник 3 — должность',
+  rules_title: 'Заголовок правил',
+  rule1: 'Правило 1',
+  rule2: 'Правило 2',
+  rule3: 'Правило 3',
+  rule4: 'Правило 4',
+  address: 'Адрес',
+  phone: 'Телефон',
+  hours: 'Часы работы',
+  map_title: 'Заголовок карты',
+  map_src: 'Ссылка для карты (iframe src)',
+  social_title: 'Заголовок соцсетей',
+  social1_name: 'Соцсеть 1 — название',
+  social1_url: 'Соцсеть 1 — ссылка',
+  social2_name: 'Соцсеть 2 — название',
+  social2_url: 'Соцсеть 2 — ссылка',
+  social3_name: 'Соцсеть 3 — название',
+  social3_url: 'Соцсеть 3 — ссылка',
+};
+
+function prettifyContentKey(key) {
+  return key.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+async function initContentEditor() {
+  const form = document.getElementById('contentForm');
+  const select = document.getElementById('contentPage');
+  const fields = document.getElementById('contentFields');
+  const msg = document.getElementById('contentMsg');
+  if (!form || !select || !fields) return;
+
+  const load = async (page) => {
+    fields.innerHTML = '<p class="muted">Загрузка…</p>';
+    try {
+      const res = await fetch('/api/content/' + page);
+      if (!res.ok) throw new Error('Не удалось загрузить страницу');
+      const data = await res.json();
+      fields.innerHTML = Object.entries(data).map(([key, value]) => {
+        const id = 'cf_' + key;
+        const label = escapeHtml(FIELD_LABELS[key] || prettifyContentKey(key));
+        const val = value === null || value === undefined ? '' : String(value);
+        const long = val.length > 60 || val.includes('\n');
+        const control = long
+          ? `<textarea id="${id}" data-key="${escapeHtml(key)}">${escapeHtml(val)}</textarea>`
+          : `<input id="${id}" data-key="${escapeHtml(key)}" type="text" value="${escapeHtml(val)}">`;
+        return `<div class="${long ? 'full' : ''}"><label for="${id}">${label}</label>${control}</div>`;
+      }).join('');
+      if (msg) msg.textContent = '';
+    } catch (err) {
+      fields.innerHTML = '';
+      if (msg) msg.textContent = 'Ошибка: ' + err.message;
+    }
+  };
+
+  select.addEventListener('change', () => load(select.value));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const payload = {};
+    fields.querySelectorAll('[data-key]').forEach((el) => { payload[el.dataset.key] = el.value; });
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    if (msg) msg.textContent = 'Сохранение…';
+    try {
+      const res = await fetch('/api/content/' + select.value, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(result.detail || 'Ошибка сохранения');
+      if (msg) msg.textContent = result.message || 'Сохранено';
+    } catch (err) {
+      if (msg) msg.textContent = 'Ошибка: ' + err.message;
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  const resetBtn = document.getElementById('contentReset');
+  if (resetBtn) resetBtn.addEventListener('click', () => load(select.value));
+
+  load(select.value || 'home');
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   loadPublicMenu();
+  loadSiteContent();
+  initContentEditor();
 
   const adminForm = document.getElementById('menuAdminForm');
   const resetBtn = document.getElementById('resetBtn');
