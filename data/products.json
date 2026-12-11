@@ -1,38 +1,119 @@
 [
   {
     "id": 1,
-    "name": "Давид",
-    "description": null,
-    "price": 120.0,
-    "image_url": "https://i.pinimg.com/736x/5f/43/3f/5f433f9235d1bdb272066e81e6e3edb7.jpg",
-    "category": "Давид",
-    "stock": 123
+    "name": "Эспрессо",
+    "description": "Концентрированный кофе из свежеобжаренных зёрен.",
+    "price": 150.0,
+    "image_url": "images/menu/espresso.svg",
+    "category": "Кофе",
+    "stock": 50
   },
   {
     "id": 2,
-    "name": "Егор",
-    "description": null,
-    "price": 123.0,
-    "image_url": "https://i.pinimg.com/736x/21/74/f1/2174f15a4a8f6edae8785ea6d07998e6.jpg",
-    "category": "Егор",
-    "stock": 123
+    "name": "Капучино",
+    "description": "Классический эспрессо с бархатной молочной пенкой.",
+    "price": 220.0,
+    "image_url": "images/menu/cappuccino.svg",
+    "category": "Кофе",
+    "stock": 50
   },
   {
     "id": 3,
-    "name": "Некит",
-    "description": null,
-    "price": 123.0,
-    "image_url": "https://i.pinimg.com/736x/a9/ad/0e/a9ad0e192bd7574f7aff38cfd903222e.jpg",
-    "category": "Егор",
-    "stock": 1
+    "name": "Латте",
+    "description": "Мягкий кофейный напиток с большим количеством молока.",
+    "price": 240.0,
+    "image_url": "images/menu/latte.svg",
+    "category": "Кофе",
+    "stock": 50
   },
   {
     "id": 4,
-    "name": "Вадим",
-    "description": null,
-    "price": 123.0,
-    "image_url": "https://i.pinimg.com/1200x/59/23/98/59239864777628b06ea898add2f5062f.jpg",
-    "category": "Давид",
-    "stock": 1
+    "name": "Раф",
+    "description": "Сливки, эспрессо и ваниль — нежный и сладкий.",
+    "price": 260.0,
+    "image_url": "images/menu/raf.svg",
+    "category": "Кофе",
+    "stock": 40
+  },
+  {
+    "id": 5,
+    "name": "Ягодный чай",
+    "description": "Чёрный чай с клюквой, малиной и лёгкой кислинкой.",
+    "price": 190.0,
+    "image_url": "images/menu/berry-tea.svg",
+    "category": "Чай",
+    "stock": 40
+  },
+  {
+    "id": 6,
+    "name": "Зелёный чай",
+    "description": "Свежий зелёный чай с лимоном и мятой.",
+    "price": 170.0,
+    "image_url": "images/menu/green-tea.svg",
+    "category": "Чай",
+    "stock": 40
+  },
+  {
+    "id": 7,
+    "name": "Чай масала",
+    "description": "Согревающий чай со специями и молоком.",
+    "price": 210.0,
+    "image_url": "images/menu/chai.svg",
+    "category": "Чай",
+    "stock": 30
+  },
+  {
+    "id": 8,
+    "name": "Чизкейк",
+    "description": "Нежный сливочный чизкейк на песочной основе.",
+    "price": 260.0,
+    "image_url": "images/menu/cheesecake.svg",
+    "category": "Десерты",
+    "stock": 20
+  },
+  {
+    "id": 9,
+    "name": "Брауни",
+    "description": "Плотный шоколадный брауни с орехами.",
+    "price": 230.0,
+    "image_url": "images/menu/brownie.svg",
+    "category": "Десерты",
+    "stock": 20
+  },
+  {
+    "id": 10,
+    "name": "Круассан",
+    "description": "Слоёный круассан с хрустящей корочкой.",
+    "price": 180.0,
+    "image_url": "images/menu/croissant.svg",
+    "category": "Десерты",
+    "stock": 25
+  },
+  {
+    "id": 11,
+    "name": "Овсяная каша",
+    "description": "Овсянка на молоке с ягодами и мёдом.",
+    "price": 210.0,
+    "image_url": "images/menu/oatmeal.svg",
+    "category": "Завтраки",
+    "stock": 20
+  },
+  {
+    "id": 12,
+    "name": "Омлет",
+    "description": "Пышный омлет из двух яиц с зеленью и томатами.",
+    "price": 250.0,
+    "image_url": "images/menu/omelette.svg",
+    "category": "Завтраки",
+    "stock": 20
+  },
+  {
+    "id": 13,
+    "name": "Сырники",
+    "description": "Тёплые сырники со сметаной и ягодным соусом.",
+    "price": 240.0,
+    "image_url": "images/menu/syrniki.svg",
+    "category": "Завтраки",
+    "stock": 20
   }
 ]
