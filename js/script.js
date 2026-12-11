@@ -3,7 +3,8 @@
    где доступны /api/menu, /api/content и админ-панель. */
 
 const MENU_FALLBACK_URL = 'data/products.json';
-const DEFAULT_MENU_IMAGE = 'images/menu/cappuccino.svg';
+const DEFAULT_MENU_IMAGE = 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=75';
+const PHOTO_PLACEHOLDER = 'images/photo-placeholder.svg';
 const MENU_CATEGORY_ORDER = ['Кофе', 'Чай', 'Десерты', 'Завтраки'];
 
 /* API используется только на локальном сервере FastAPI.
@@ -121,7 +122,7 @@ function renderMenu(products) {
     const category = item.category || 'Другое';
     return `
       <article class="menu-item" data-category="${escapeHtml(category)}">
-        <img src="${escapeHtml(image)}" alt="${escapeHtml(item.name)}" width="600" height="420" loading="lazy">
+        <img src="${escapeHtml(image)}" alt="${escapeHtml(item.name)}" width="600" height="420">
         <div class="menu-body">
           <h3>${escapeHtml(item.name)}</h3>
           <p>${escapeHtml(item.description || '')}</p>
@@ -130,12 +131,6 @@ function renderMenu(products) {
       </article>
     `;
   }).join('');
-
-  container.querySelectorAll('img').forEach((img) => {
-    img.addEventListener('error', () => {
-      img.src = DEFAULT_MENU_IMAGE;
-    }, { once: true });
-  });
 }
 
 function applyMenuFilter(category) {
@@ -714,9 +709,36 @@ function initAdminProducts() {
 
 /* ---------- Запуск ---------- */
 
+/* Если внешняя фотография не загрузилась, показываем локальную заглушку. */
+function applyImageFallback(image) {
+  if (!image || image.dataset.fallbackApplied) return;
+  image.dataset.fallbackApplied = 'true';
+  image.removeAttribute('srcset');
+  image.src = PHOTO_PLACEHOLDER;
+}
+
+function initImageFallbacks() {
+  document.addEventListener('error', (event) => {
+    if (event.target instanceof HTMLImageElement) applyImageFallback(event.target);
+  }, true);
+  document.querySelectorAll('img').forEach((image) => {
+    if (image.complete && image.naturalWidth === 0) applyImageFallback(image);
+  });
+  /* Страховка для «зависших» внешних запросов: если фото не пришло за 8 секунд,
+     показываем локальную заглушку вместо пустого места. */
+  window.setTimeout(() => {
+    document.querySelectorAll('img').forEach((image) => {
+      if (!image.dataset.fallbackApplied && (!image.complete || image.naturalWidth === 0)) {
+        applyImageFallback(image);
+      }
+    });
+  }, 8000);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initToTop();
+  initImageFallbacks();
   initMenu();
   initBookingForm();
   loadSiteContent();

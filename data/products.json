@@ -4,7 +4,7 @@
     "name": "Эспрессо",
     "description": "Концентрированный кофе из свежеобжаренных зёрен.",
     "price": 150.0,
-    "image_url": "images/menu/espresso.svg",
+    "image_url": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=600&q=75",
     "category": "Кофе",
     "stock": 50
   },
@@ -13,7 +13,7 @@
     "name": "Капучино",
     "description": "Классический эспрессо с бархатной молочной пенкой.",
     "price": 220.0,
-    "image_url": "images/menu/cappuccino.svg",
+    "image_url": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=75",
     "category": "Кофе",
     "stock": 50
   },
@@ -22,7 +22,7 @@
     "name": "Латте",
     "description": "Мягкий кофейный напиток с большим количеством молока.",
     "price": 240.0,
-    "image_url": "images/menu/latte.svg",
+    "image_url": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=75",
     "category": "Кофе",
     "stock": 50
   },
@@ -31,7 +31,7 @@
     "name": "Раф",
     "description": "Сливки, эспрессо и ваниль — нежный и сладкий.",
     "price": 260.0,
-    "image_url": "images/menu/raf.svg",
+    "image_url": "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=75",
     "category": "Кофе",
     "stock": 40
   },
@@ -40,7 +40,7 @@
     "name": "Ягодный чай",
     "description": "Чёрный чай с клюквой, малиной и лёгкой кислинкой.",
     "price": 190.0,
-    "image_url": "images/menu/berry-tea.svg",
+    "image_url": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=75",
     "category": "Чай",
     "stock": 40
   },
@@ -49,7 +49,7 @@
     "name": "Зелёный чай",
     "description": "Свежий зелёный чай с лимоном и мятой.",
     "price": 170.0,
-    "image_url": "images/menu/green-tea.svg",
+    "image_url": "https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=600&q=75",
     "category": "Чай",
     "stock": 40
   },
@@ -58,7 +58,7 @@
     "name": "Чай масала",
     "description": "Согревающий чай со специями и молоком.",
     "price": 210.0,
-    "image_url": "images/menu/chai.svg",
+    "image_url": "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=600&q=75",
     "category": "Чай",
     "stock": 30
   },
@@ -67,7 +67,7 @@
     "name": "Чизкейк",
     "description": "Нежный сливочный чизкейк на песочной основе.",
     "price": 260.0,
-    "image_url": "images/menu/cheesecake.svg",
+    "image_url": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=75",
     "category": "Десерты",
     "stock": 20
   },
@@ -76,7 +76,7 @@
     "name": "Брауни",
     "description": "Плотный шоколадный брауни с орехами.",
     "price": 230.0,
-    "image_url": "images/menu/brownie.svg",
+    "image_url": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=75",
     "category": "Десерты",
     "stock": 20
   },
@@ -85,7 +85,7 @@
     "name": "Круассан",
     "description": "Слоёный круассан с хрустящей корочкой.",
     "price": 180.0,
-    "image_url": "images/menu/croissant.svg",
+    "image_url": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=75",
     "category": "Десерты",
     "stock": 25
   },
@@ -94,7 +94,7 @@
     "name": "Овсяная каша",
     "description": "Овсянка на молоке с ягодами и мёдом.",
     "price": 210.0,
-    "image_url": "images/menu/oatmeal.svg",
+    "image_url": "https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=600&q=75",
     "category": "Завтраки",
     "stock": 20
   },
@@ -103,7 +103,7 @@
     "name": "Омлет",
     "description": "Пышный омлет из двух яиц с зеленью и томатами.",
     "price": 250.0,
-    "image_url": "images/menu/omelette.svg",
+    "image_url": "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=600&q=75",
     "category": "Завтраки",
     "stock": 20
   },
@@ -112,7 +112,7 @@
     "name": "Сырники",
     "description": "Тёплые сырники со сметаной и ягодным соусом.",
     "price": 240.0,
-    "image_url": "images/menu/syrniki.svg",
+    "image_url": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=75",
     "category": "Завтраки",
     "stock": 20
   }
