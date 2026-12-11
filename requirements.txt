@@ -1,3 +1,10 @@
-fastapi
-uvicorn
-pydantic
+# Зависимости сайта кофейни «Зёрнышко»
+# Установка: pip install -r requirements.txt
+# Проверено на Python 3.14
+
+# Все сторонние библиотеки, которые импортирует проект.
+# Остальные пакеты (starlette, anyio, click, h11 и т. д.)
+# pip установит автоматически как зависимости FastAPI и Uvicorn.
+fastapi==0.165.2
+uvicorn==0.56.0
+pydantic==2.14.4
