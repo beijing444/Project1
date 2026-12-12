@@ -225,6 +225,63 @@ function formatPhone(value) {
   return result;
 }
 
+/* ---------- Бронирование ---------- */
+
+let bookingApiPromise = null;
+
+/* Проверяем, доступен ли backend. На GitHub Pages и в статической версии
+   /api/health вернёт 404, поэтому форма останется клиентской. */
+function detectBookingApi() {
+  if (!bookingApiPromise) {
+    bookingApiPromise = (async () => {
+      try {
+        const response = await fetch('/api/health', {
+          cache: 'no-store',
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) return false;
+        const data = await response.json();
+        return data && data.status === 'ok';
+      } catch {
+        return false;
+      }
+    })();
+  }
+  return bookingApiPromise;
+}
+
+async function saveBooking(payload) {
+  const response = await fetch('/booking', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  let data = null;
+  try {
+    data = await response.json();
+  } catch {
+    /* ответ без JSON — покажем общий текст ошибки */
+  }
+
+  if (!response.ok) {
+    let text = 'Сервер не принял бронь. Попробуйте ещё раз.';
+    const detail = data && data.detail;
+    if (typeof detail === 'string') {
+      text = detail;
+    } else if (Array.isArray(detail) && detail.length > 0) {
+      const messages = detail.map((item) => item.msg).filter(Boolean);
+      if (messages.length > 0) text = messages.join('; ');
+    }
+    throw new Error(text);
+  }
+
+  return data || {};
+}
+
 function initBookingForm() {
   const form = document.getElementById('bookingForm');
   if (!form) return;
@@ -237,6 +294,16 @@ function initBookingForm() {
   const commentInput = document.getElementById('bookingComment');
   const commentCount = document.getElementById('comment-count');
   const message = document.getElementById('formMessage');
+  const note = document.getElementById('bookingNote');
+  const submitButton = form.querySelector('button[type="submit"]');
+  let bookingSubmitting = false;
+
+  detectBookingApi().then((available) => {
+    if (!note) return;
+    note.textContent = available
+      ? 'Учебный проект. Бронь сохраняется на сервере в data/bookings.json.'
+      : 'Учебный проект. Данные формы не передаются.';
+  });
 
   const today = new Date();
   const maxDate = new Date(today);
@@ -345,8 +412,9 @@ function initBookingForm() {
     input.addEventListener('change', () => clearError(input));
   });
 
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (bookingSubmitting) return;
     clearAll();
 
     const checks = [
@@ -372,14 +440,47 @@ function initBookingForm() {
     const guestName = nameInput.value.trim();
     const dateText = formatDateRu(dateInput.value);
     const timeText = timeInput.value;
+    const successText = `Спасибо, ${guestName}! Ждём вас ${dateText} в ${timeText}`;
 
-    message.textContent = `Спасибо, ${guestName}! Ждём вас ${dateText} в ${timeText}`;
-    message.classList.add('success');
+    const resetForm = () => {
+      form.reset();
+      setDateLimits();
+      updateCount();
+      [nameInput, phoneInput, dateInput, timeInput, guestsInput, commentInput].forEach(clearError);
+    };
 
-    form.reset();
-    setDateLimits();
-    updateCount();
-    [nameInput, phoneInput, dateInput, timeInput, guestsInput, commentInput].forEach(clearError);
+    const canSave = await detectBookingApi();
+    if (!canSave) {
+      message.textContent = successText;
+      message.classList.add('success');
+      resetForm();
+      return;
+    }
+
+    bookingSubmitting = true;
+    if (submitButton) submitButton.disabled = true;
+    message.textContent = 'Сохраняем бронь…';
+    message.className = '';
+
+    try {
+      await saveBooking({
+        name: guestName,
+        phone: phoneInput.value,
+        booking_date: dateInput.value,
+        booking_time: timeText,
+        quantity: Number(guestsInput.value),
+        description: commentInput.value.trim(),
+      });
+      message.textContent = successText;
+      message.classList.add('success');
+      resetForm();
+    } catch (error) {
+      message.textContent = `Не удалось сохранить бронь: ${error.message}`;
+      message.classList.add('error');
+    } finally {
+      bookingSubmitting = false;
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }
 

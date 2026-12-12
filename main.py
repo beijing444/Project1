@@ -209,6 +209,11 @@ def product(data, product_id):
     }
 
 
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
 @app.get("/api/menu")
 def get_menu():
     with JSON_LOCK:
