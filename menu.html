@@ -1,59 +1,112 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Меню — Зернышко</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Меню — Кофейня Зёрнышко</title>
+  <meta name="description" content="Меню кофейни «Зёрнышко»: кофе, чай, десерты и завтраки с ценами.">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<header>
-<a class="logo" href="/">Зернышко<span>.</span></a>
-<nav>
-<a href="/">Главная</a>
-<a class="/active" href="/menu">Меню</a>
-<a href="/about">О нас</a>
-<a href="/booking">Бронь</a>
-<a href="/contacts">Контакты</a>
-</nav>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Кофейня Зёрнышко — на главную">
+    <img src="images/logo.svg" alt="Логотип кофейни Зёрнышко" width="42" height="42">
+    <span class="logo-text">Зёрнышко<span class="logo-dot">.</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a class="active" href="menu.html" aria-current="page">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="booking.html">Бронь</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
 </header>
 
-<section class="page-heading">
-<p class="subtitle">НАШИ ВКУСЫ</p>
-<h1>Меню кофейни</h1>
-<p>Выбирайте любимые напитки и угощения</p>
-</section>
+<main>
+  <section class="page-heading">
+    <p class="subtitle" data-content="page_subtitle">НАШИ ВКУСЫ</p>
+    <h1 data-content="page_title">Меню кофейни</h1>
+    <p data-content="page_desc">Выбирайте любимые напитки и угощения</p>
+  </section>
 
-<section class="section">
-<h2>☕ Кофе</h2>
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600" alt="Капучино"><h3>Капучино</h3><p>Нежный кофе с молочной пенкой</p><b>220 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600" alt="Латте"><h3>Латте</h3><p>Эспрессо с горячим молоком</p><b>250 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600" alt="Американо"><h3>Американо</h3><p>Классический чёрный кофе</p><b>180 ₽</b></div>
-</div>
+  <section class="section">
+    <div class="menu-filters" id="menuFilters" role="group" aria-label="Фильтр по категориям">
+      <button class="filter-btn is-active" type="button" data-category="all" aria-pressed="true">Все</button>
+      <button class="filter-btn" type="button" data-category="Кофе" aria-pressed="false">Кофе</button>
+      <button class="filter-btn" type="button" data-category="Чай" aria-pressed="false">Чай</button>
+      <button class="filter-btn" type="button" data-category="Десерты" aria-pressed="false">Десерты</button>
+      <button class="filter-btn" type="button" data-category="Завтраки" aria-pressed="false">Завтраки</button>
+    </div>
 
-<h2>🍵 Чай</h2>
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600" alt="Зелёный чай"><h3>Зелёный чай</h3><p>Лёгкий ароматный напиток</p><b>170 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=600" alt="Чёрный чай"><h3>Чёрный чай</h3><p>Классический насыщенный вкус</p><b>170 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600" alt="Фруктовый чай"><h3>Фруктовый чай</h3><p>Чай с фруктами и ягодами</p><b>210 ₽</b></div>
-</div>
+    <div class="menu-grid" id="menuContent">
+      <article class="menu-item" data-category="Кофе">
+        <img src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Эспрессо в чашке" width="600" height="420">
+        <div class="menu-body"><h3>Эспрессо</h3><p>Концентрированный кофе из свежеобжаренных зёрен.</p><span class="price">150 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Кофе">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Капучино с молочной пенкой" width="600" height="420">
+        <div class="menu-body"><h3>Капучино</h3><p>Классический эспрессо с бархатной молочной пенкой.</p><span class="price">220 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Кофе">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Латте в высоком стакане" width="600" height="420">
+        <div class="menu-body"><h3>Латте</h3><p>Мягкий кофейный напиток с большим количеством молока.</p><span class="price">240 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Кофе">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Раф с нежной пенкой" width="600" height="420">
+        <div class="menu-body"><h3>Раф</h3><p>Сливки, эспрессо и ваниль — нежный и сладкий.</p><span class="price">260 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Чай">
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Ягодный чай с ягодами" width="600" height="420">
+        <div class="menu-body"><h3>Ягодный чай</h3><p>Чёрный чай с клюквой, малиной и лёгкой кислинкой.</p><span class="price">190 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Чай">
+        <img src="https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Зелёный чай с лимоном" width="600" height="420">
+        <div class="menu-body"><h3>Зелёный чай</h3><p>Свежий зелёный чай с лимоном и мятой.</p><span class="price">170 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Чай">
+        <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Чай масала со специями" width="600" height="420">
+        <div class="menu-body"><h3>Чай масала</h3><p>Согревающий чай со специями и молоком.</p><span class="price">210 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Десерты">
+        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Кусок сливочного чизкейка" width="600" height="420">
+        <div class="menu-body"><h3>Чизкейк</h3><p>Нежный сливочный чизкейк на песочной основе.</p><span class="price">260 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Десерты">
+        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Шоколадный брауни" width="600" height="420">
+        <div class="menu-body"><h3>Брауни</h3><p>Плотный шоколадный брауни с орехами.</p><span class="price">230 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Десерты">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Слоёный круассан" width="600" height="420">
+        <div class="menu-body"><h3>Круассан</h3><p>Слоёный круассан с хрустящей корочкой.</p><span class="price">180 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Завтраки">
+        <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Овсяная каша с ягодами" width="600" height="420">
+        <div class="menu-body"><h3>Овсяная каша</h3><p>Овсянка на молоке с ягодами и мёдом.</p><span class="price">210 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Завтраки">
+        <img src="https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Омлет с зеленью" width="600" height="420">
+        <div class="menu-body"><h3>Омлет</h3><p>Пышный омлет из двух яиц с зеленью и томатами.</p><span class="price">250 ₽</span></div>
+      </article>
+      <article class="menu-item" data-category="Завтраки">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Сырники с ягодами" width="600" height="420">
+        <div class="menu-body"><h3>Сырники</h3><p>Тёплые сырники со сметаной и ягодным соусом.</p><span class="price">240 ₽</span></div>
+      </article>
+    </div>
+  </section>
+</main>
 
-<h2>🍰 Десерты</h2>
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Торт"><h3>Шоколадный торт</h3><p>Нежный шоколадный десерт</p><b>290 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600" alt="Чизкейк"><h3>Чизкейк</h3><p>Классический сливочный десерт</p><b>270 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600" alt="Пончики"><h3>Пончики</h3><p>Сладкие пончики с глазурью</p><b>150 ₽</b></div>
-</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 Кофейня «Зёрнышко»</p>
+    <p>Москва, ул. Примерная, 12 · <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+    <p>Ежедневно с 09:00 до 22:00</p>
+  </div>
+</footer>
 
-<h2>🥐 Завтраки</h2>
-<div class="cards">
-<div class="card"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600" alt="Круассан"><h3>Круассан</h3><p>Свежая французская выпечка</p><b>190 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600" alt="Завтрак"><h3>Сытный завтрак</h3><p>Яйца, тосты и овощи</p><b>350 ₽</b></div>
-<div class="card"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600" alt="Завтрак с фруктами"><h3>Фруктовый боул</h3><p>Фрукты, ягоды и йогурт</p><b>320 ₽</b></div>
-</div>
-</section>
-<footer>© 2026 Зернышко</footer>
-<script src="script.js"></script>
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<script src="js/script.js?v=13"></script>
 </body>
 </html>

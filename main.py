@@ -1,27 +1,62 @@
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from datetime import date, time, datetime, timedelta
+from decimal import Decimal
+from threading import Lock
+from typing import Optional, Dict, Any
+import json
+import re
+
 import uvicorn
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-import psycopg2
-import re
-from decimal import Decimal
-from typing import Optional
-from datetime import date, time, datetime
-from pydantic import BaseModel, field_validator, model_validator
+from pydantic import BaseModel, field_validator
 
-app = FastAPI()
-
-conn = psycopg2.connect(dbname="Cofee_base", user="postgres", password="1234", host="localhost", port="5432")
-print("Подключено")
-
+app = FastAPI(title="Кофейня Зёрнышко")
 BASE_DIR = Path(__file__).resolve().parent
-app.mount("/css", StaticFiles(directory=BASE_DIR / "css"), name="css")
-app.mount("/js", StaticFiles(directory=BASE_DIR), name="js")
+DATA_DIR = BASE_DIR / "data"
+PRODUCTS_FILE = DATA_DIR / "products.json"
+BOOKINGS_FILE = DATA_DIR / "bookings.json"
+CONTENT_FILE = DATA_DIR / "content.json"
+JSON_LOCK = Lock()
+DATA_DIR.mkdir(exist_ok=True)
 
 
+def read_json(path):
+    if not path.exists():
+        path.write_text("[]", encoding="utf-8")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise HTTPException(500, f"Ошибка JSON-файла {path.name}: {exc}")
 
-class CreateMenu(BaseModel):  # класс создан чтобы была возможность работать с ручкой пост
+
+def write_json(path, data):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(path)
+
+
+def next_id(items):
+    return max((int(item.get("id", 0)) for item in items), default=0) + 1
+
+
+def read_content():
+    if not CONTENT_FILE.exists():
+        return {}
+    try:
+        return json.loads(CONTENT_FILE.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise HTTPException(500, f"Ошибка JSON-файла {CONTENT_FILE.name}: {exc}")
+
+
+def write_content(data):
+    tmp = CONTENT_FILE.with_suffix(CONTENT_FILE.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(CONTENT_FILE)
+
+
+class CreateMenu(BaseModel):
     name: str
     description: Optional[str] = None
     price: Decimal
@@ -36,319 +71,237 @@ class CreateBooking(BaseModel):
     booking_date: date
     booking_time: time
     quantity: int
-    description: str
+    description: str = ""
 
     @field_validator("booking_time", mode="before")
     @classmethod
-    def parse_booking_time(cls, value):
+    def parse_time(cls, value):
         if value is None:
             raise ValueError("Укажите время")
         if isinstance(value, str):
-            v = value.strip()
+            value = value.strip()
+            if re.fullmatch(r"^\d{2}:\d{2}$", value):
+                value += ":00"
             try:
-                # Accept "HH:MM" by normalizing to "HH:MM:00"
-                if re.fullmatch(r"^\d{2}:\d{2}$", v):
-                    v = v + ":00"
-                t = time.fromisoformat(v.replace("Z", "+00:00"))
+                value = time.fromisoformat(value.replace("Z", "+00:00"))
             except ValueError:
                 raise ValueError("Некорректный формат времени. Используйте HH:MM")
-            return t.replace(tzinfo=None, microsecond=0) if hasattr(t, "replace") else t
-        if isinstance(value, time):
-            return value.replace(microsecond=0)
-        raise ValueError("Некорректный формат времени")
+        value = value.replace(tzinfo=None, microsecond=0)
+        if value < time(9, 0) or value > time(21, 0):
+            raise ValueError("Время бронирования — с 09:00 до 21:00")
+        return value
 
     @field_validator("name")
     @classmethod
-    def validate_name(cls, v: str):
-        v2 = (v or "").strip()
-        if len(v2) < 2:
-            raise ValueError("Имя должно содержать минимум 2 символа")
-        if len(v2) > 100:
-            raise ValueError("Имя слишком длинное (макс. 100 символов)")
-        return v2
+    def validate_name(cls, value):
+        value = (value or "").strip()
+        if not re.fullmatch(r"[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\s-]{1,39}", value):
+            raise ValueError("Имя должно содержать 2–40 букв, пробел или дефис")
+        return value
 
     @field_validator("description")
     @classmethod
-    def validate_description(cls, v: str):
-        v2 = (v or "").strip()
-        if len(v2) > 200:
+    def validate_description(cls, value):
+        value = (value or "").strip()
+        if len(value) > 200:
             raise ValueError("Максимальная длина комментария 200 символов")
-        return v2
+        return value
 
     @field_validator("quantity")
     @classmethod
-    def validate_quantity(cls, v: int):
-        try:
-            iv = int(v)
-        except Exception:
-            raise ValueError("Количество гостей должно быть числом")
-        if iv < 1:
-            raise ValueError("Количество гостей должно быть не меньше 1")
-        if iv > 20:
-            raise ValueError("Количество гостей не может быть больше 20")
-        return iv
+    def validate_quantity(cls, value):
+        if int(value) < 1 or int(value) > 8:
+            raise ValueError("Количество гостей должно быть от 1 до 8")
+        return int(value)
 
     @field_validator("phone")
     @classmethod
-    def validate_phone(cls, v: str):
-        v2 = (v or "").strip().replace(" ", "").replace("-", "")
-        if not re.fullmatch(r"^\+7\d{10}$", v2):
-            raise ValueError("Номер должен быть в формате +79991234567")
-        return v2
+    def validate_phone(cls, value):
+        digits = re.sub(r"\D", "", value or "")
+        if len(digits) == 11 and digits.startswith("8"):
+            digits = "7" + digits[1:]
+        elif len(digits) == 10:
+            digits = "7" + digits
+        if not re.fullmatch(r"7\d{10}", digits):
+            raise ValueError("Номер должен быть в формате +7 (999) 123-45-67")
+        return "+" + digits
 
-@app.get("/script.js")
-def get_script():
-    return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
-#ручка для открытия главной строки
-@app.get("/", tags=["start list"])
+
+app.mount("/css", StaticFiles(directory=BASE_DIR / "css"), name="css")
+app.mount("/js", StaticFiles(directory=BASE_DIR / "js"), name="js")
+app.mount("/images", StaticFiles(directory=BASE_DIR / "images"), name="images")
+
+
+def page(file_name: str):
+    return FileResponse(BASE_DIR / file_name, media_type="text/html")
+
+
+@app.get("/")
+@app.get("/index.html")
 def index():
-    return FileResponse(BASE_DIR/"index.html")
+    return page("index.html")
 
-#дальше идут ручки для открытия всех других ссылок
-@app.get("/menu", tags=["get"])
+
+@app.get("/menu")
+@app.get("/menu.html")
 def menu():
-    return FileResponse(BASE_DIR/"menu.html") #функция для получение файла хтмл встроенна в фастапи
-@app.get("/contacts",tags=["get"])
-def contacts():
-    return FileResponse(BASE_DIR/"contacts.html")
-@app.get("/about",tags=["get"])
+    return page("menu.html")
+
+
+@app.get("/about")
+@app.get("/about.html")
 def about():
-    return FileResponse(BASE_DIR/"about.html")
-@app.get("/booking", tags=["get"])
+    return page("about.html")
+
+
+@app.get("/booking")
+@app.get("/booking.html")
 def booking():
-    return FileResponse(BASE_DIR/"booking.html")
+    return page("booking.html")
 
 
-@app.post("/booking", tags=["post"])
+@app.get("/contacts")
+@app.get("/contacts.html")
+def contacts():
+    return page("contacts.html")
+
+
+@app.get("/admin")
+@app.get("/admin.html")
+def admin_page():
+    return page("admin.html")
+
+
+@app.post("/booking")
 def add_booking(booking: CreateBooking):
     today = date.today()
     if booking.booking_date < today:
-        raise HTTPException(status_code=400, detail="Вы не можете выбрать прошлую дату")
-
-    if booking.booking_date == today:
-        now_time = datetime.now().time().replace(second=0, microsecond=0)
-        if booking.booking_time < now_time:
-            raise HTTPException(status_code=400, detail="Вы не можете выбрать прошлое время")
-
-    cursor = conn.cursor()
-
-    try:
-        cursor.execute(
-            """
-            INSERT INTO bookings
-            (name, phone, booking_date, booking_time, quantity, description)
-            VALUES (%s, %s, %s, %s, %s, %s)
-            RETURNING id
-            """,
-            (
-                booking.name,
-                booking.phone,
-                booking.booking_date,
-                booking.booking_time,
-                booking.quantity,
-                booking.description,
-            ),
-        )
-
-        booking_id = cursor.fetchone()[0]
-        conn.commit()
-
-        return {
-            "message": "Бронирование успешно создано",
-            "booking_id": booking_id,
-        }
-
-    except Exception as error:
-        conn.rollback()
-        raise HTTPException(status_code=500, detail=f"Ошибка базы данных: {error}")
-
-    finally:
-        cursor.close()
+        raise HTTPException(400, "Вы не можете выбрать прошлую дату")
+    if booking.booking_date > today + timedelta(days=30):
+        raise HTTPException(400, "Дата должна быть не позже чем через 30 дней")
+    if booking.booking_date == today and booking.booking_time < datetime.now().time().replace(second=0, microsecond=0):
+        raise HTTPException(400, "Вы не можете выбрать прошедшее время")
+    with JSON_LOCK:
+        data = read_json(BOOKINGS_FILE)
+        booking_id = next_id(data)
+        data.append({
+            "id": booking_id,
+            "name": booking.name,
+            "phone": booking.phone,
+            "booking_date": booking.booking_date.isoformat(),
+            "booking_time": booking.booking_time.isoformat(),
+            "quantity": booking.quantity,
+            "description": booking.description,
+        })
+        write_json(BOOKINGS_FILE, data)
+    return {"message": "Бронирование успешно создано", "booking_id": booking_id}
 
 
-@app.get("/api/menu", tags=["menu"])
+def product(data, product_id):
+    return {
+        "id": product_id,
+        "name": data.name,
+        "description": data.description,
+        "price": float(data.price),
+        "image_url": data.image_url,
+        "category": data.category,
+        "stock": data.stock,
+    }
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/api/menu")
 def get_menu():
-    cursor = conn.cursor()
-    try:
-        cursor.execute(
-            """
-            SELECT id, name, description, price, image_url, category, stock
-            FROM products
-            ORDER BY category, id
-            """
-        )
-        rows = cursor.fetchall()
-        products = []
-        for row in rows:
-            products.append(
-                {
-                    "id": row[0],
-                    "name": row[1],
-                    "description": row[2],
-                    "price": float(row[3]),
-                    "image_url": row[4],
-                    "category": row[5],
-                    "stock": row[6],
-                }
-            )
-        return products
-    except Exception as error:
-        raise HTTPException(status_code=500, detail=f"Ошибка базы данных: {error}")
-    finally:
-        cursor.close()
+    with JSON_LOCK:
+        data = read_json(PRODUCTS_FILE)
+    order = {"Кофе": 0, "Чай": 1, "Десерты": 2, "Завтраки": 3}
+    return sorted(data, key=lambda item: (order.get(item.get("category", ""), 99), item.get("id", 0)))
 
 
-@app.get("/api/menu/{product_id}", tags=["menu"])
+@app.get("/api/menu/{product_id}")
 def get_menu_item(product_id: int):
-    cursor = conn.cursor()
-    try:
-        cursor.execute(
-            """
-            SELECT id, name, description, price, image_url, category, stock
-            FROM products
-            WHERE id = %s
-            """,
-            (product_id,),
-        )
-        row = cursor.fetchone()
-        if row is None:
-            raise HTTPException(status_code=404, detail="Товар не найден")
-        return {
-            "id": row[0],
-            "name": row[1],
-            "description": row[2],
-            "price": float(row[3]),
-            "image_url": row[4],
-            "category": row[5],
-            "stock": row[6],
-        }
-    except HTTPException:
-        raise
-    except Exception as error:
-        raise HTTPException(status_code=500, detail=f"Ошибка базы данных: {error}")
-    finally:
-        cursor.close()
+    with JSON_LOCK:
+        item = next((row for row in read_json(PRODUCTS_FILE) if row.get("id") == product_id), None)
+    if item is None:
+        raise HTTPException(404, "Товар не найден")
+    return item
 
 
-@app.post("/api/menu", tags=["menu"])
-def add_menu(menu: CreateMenu):
-    cursor = conn.cursor()
-
-    try:
-        cursor.execute(
-            """
-            INSERT INTO products (name, description, price, image_url, category, stock)
-            VALUES (%s, %s, %s, %s, %s, %s)
-            RETURNING id, name, description, price, image_url, category, stock
-            """,
-            (
-                menu.name,
-                menu.description,
-                menu.price,
-                menu.image_url,
-                menu.category,
-                menu.stock,
-            ),
-        )
-
-        product = cursor.fetchone()
-        conn.commit()
-
-        return {
-            "message": "Товар успешно добавлен",
-            "product": {
-                "id": product[0],
-                "name": product[1],
-                "description": product[2],
-                "price": float(product[3]),
-                "image_url": product[4],
-                "category": product[5],
-                "stock": product[6],
-            },
-        }
-
-    except Exception as error:
-        conn.rollback()
-        raise HTTPException(status_code=500, detail=f"Ошибка базы данных: {error}")
-
-    finally:
-        cursor.close()
+@app.post("/api/menu")
+def add_menu(menu_item: CreateMenu):
+    with JSON_LOCK:
+        data = read_json(PRODUCTS_FILE)
+        item = product(menu_item, next_id(data))
+        data.append(item)
+        write_json(PRODUCTS_FILE, data)
+    return {"message": "Товар успешно добавлен", "product": item}
 
 
-@app.put("/api/menu/{product_id}", tags=["menu"])
-def update_menu(product_id: int, menu: CreateMenu):
-    cursor = conn.cursor()
-    try:
-        cursor.execute(
-            """
-            UPDATE products
-            SET name=%s, description=%s, price=%s, image_url=%s, category=%s, stock=%s
-            WHERE id=%s
-            RETURNING id, name, description, price, image_url, category, stock
-            """,
-            (
-                menu.name,
-                menu.description,
-                menu.price,
-                menu.image_url,
-                menu.category,
-                menu.stock,
-                product_id,
-            ),
-        )
-        product = cursor.fetchone()
-        if product is None:
-            conn.rollback()
-            raise HTTPException(status_code=404, detail="Товар не найден")
-        conn.commit()
-        return {
-            "message": "Товар обновлён",
-            "product": {
-                "id": product[0],
-                "name": product[1],
-                "description": product[2],
-                "price": float(product[3]),
-                "image_url": product[4],
-                "category": product[5],
-                "stock": product[6],
-            },
-        }
-    except HTTPException:
-        conn.rollback()
-        raise
-    except Exception as error:
-        conn.rollback()
-        raise HTTPException(status_code=500, detail=f"Ошибка базы данных: {error}")
-    finally:
-        cursor.close()
+@app.put("/api/menu/{product_id}")
+def update_menu(product_id: int, menu_item: CreateMenu):
+    with JSON_LOCK:
+        data = read_json(PRODUCTS_FILE)
+        index = next((i for i, row in enumerate(data) if row.get("id") == product_id), None)
+        if index is None:
+            raise HTTPException(404, "Товар не найден")
+        item = product(menu_item, product_id)
+        data[index] = item
+        write_json(PRODUCTS_FILE, data)
+    return {"message": "Товар обновлён", "product": item}
 
 
-@app.delete("/api/menu/{product_id}", tags=["menu"])
+@app.delete("/api/menu/{product_id}")
 def delete_menu(product_id: int):
-    cursor = conn.cursor()
-    try:
-        cursor.execute("DELETE FROM products WHERE id=%s RETURNING id", (product_id,))
-        deleted = cursor.fetchone()
-        if deleted is None:
-            conn.rollback()
-            raise HTTPException(status_code=404, detail="Товар не найден")
-        conn.commit()
-        return {"message": "Товар удалён"}
-    except HTTPException:
-        conn.rollback()
-        raise
-    except Exception as error:
-        conn.rollback()
-        raise HTTPException(status_code=500, detail=f"Ошибка базы данных: {error}")
-    finally:
-        cursor.close()
+    with JSON_LOCK:
+        data = read_json(PRODUCTS_FILE)
+        new_data = [row for row in data if row.get("id") != product_id]
+        if len(new_data) == len(data):
+            raise HTTPException(404, "Товар не найден")
+        write_json(PRODUCTS_FILE, new_data)
+    return {"message": "Товар удалён"}
 
 
-@app.get("/admin", tags=["admin"])
-def admin_page():
-    return FileResponse(BASE_DIR / "admin.html")
+@app.get("/api/content")
+def get_content():
+    with JSON_LOCK:
+        return read_content()
 
 
-#конструкция для запуска напрямую можно и через цмд запускать
+@app.get("/api/content/{page_name}")
+def get_page_content(page_name: str):
+    with JSON_LOCK:
+        data = read_content()
+    if page_name not in data:
+        raise HTTPException(404, "Страница не найдена")
+    return data[page_name]
+
+
+@app.put("/api/content/{page_name}")
+def update_page_content(page_name: str, payload: Dict[str, Any]):
+    with JSON_LOCK:
+        data = read_content()
+        if page_name not in data:
+            raise HTTPException(404, "Страница не найдена")
+        if not isinstance(payload, dict):
+            raise HTTPException(400, "Некорректный формат")
+        current = data[page_name] if isinstance(data[page_name], dict) else {}
+        for key, value in payload.items():
+            if not isinstance(key, str) or key not in current:
+                continue
+            if value is None:
+                current[key] = ""
+            elif isinstance(value, (str, int, float, bool)):
+                current[key] = value if isinstance(value, str) else str(value)
+            else:
+                raise HTTPException(400, f"Некорректное значение для {key}")
+        data[page_name] = current
+        write_content(data)
+    return {"message": "Контент страницы обновлён", "page": page_name, "content": data[page_name]}
+
+
 if __name__ == "__main__":
     uvicorn.run("main:app", port=8088, reload=True)

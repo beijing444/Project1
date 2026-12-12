@@ -1,0 +1,16 @@
+# Виртуальные окружения и кэш Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.tmp
+
+# IDE
+.idea/
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Временные файлы данных
+data/*.tmp

@@ -1,77 +1,112 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бронирование — Зернышко</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронирование — Кофейня Зёрнышко</title>
+  <meta name="description" content="Забронируйте столик в кофейне «Зёрнышко»: выберите дату, время и количество гостей.">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<header>
-<a class="logo" href="/">Зернышко<span>.</span></a>
-<nav>
-<a href="/">Главная</a>
-<a href="/menu">Меню</a>
-<a href="/about">О нас</a>
-<a class="active" href="/booking">Бронь</a>
-<a href="/contacts">Контакты</a>
-</nav>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Кофейня Зёрнышко — на главную">
+    <img src="images/logo.svg" alt="Логотип кофейни Зёрнышко" width="42" height="42">
+    <span class="logo-text">Зёрнышко<span class="logo-dot">.</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a class="active" href="booking.html" aria-current="page">Бронь</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
 </header>
 
-<section class="page-heading">
-<p class="subtitle">ЖДЁМ ВАС В ГОСТИ</p>
-<h1>Бронирование столика</h1>
-<p>Заполните форму, чтобы забронировать место</p>
-</section>
+<main>
+  <section class="page-heading">
+    <p class="subtitle" data-content="page_subtitle">ЖДЁМ ВАС В ГОСТИ</p>
+    <h1 data-content="page_title">Бронирование столика</h1>
+    <p data-content="page_desc">Заполните форму, чтобы забронировать место</p>
+  </section>
 
-<section class="section">
-<div class="booking-box">
-<form id="bookingForm">
-<label>Ваше имя</label>
-<input type="text" name="name" placeholder="Введите имя" required>
+  <section class="section">
+    <div class="booking-box">
+      <form id="bookingForm" novalidate>
+        <div class="field">
+          <label for="bookingName">Ваше имя</label>
+          <input id="bookingName" name="name" type="text" placeholder="Введите имя" autocomplete="name" minlength="2" maxlength="40" pattern="[А-Яа-яЁёA-Za-z\s-]{2,40}" required aria-describedby="err-name">
+          <span class="field-error" id="err-name"></span>
+        </div>
 
-<label>Телефон</label>
-<input type="tel" name="phone" placeholder="+7 (999) 123-45-67" required>
+        <div class="field">
+          <label for="bookingPhone">Телефон</label>
+          <input id="bookingPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel" maxlength="18" required aria-describedby="err-phone">
+          <span class="field-error" id="err-phone"></span>
+        </div>
 
-<label>Дата посещения</label>
-<input type="date" id="bookingDate" name="booking_date" required>
+        <div class="field">
+          <label for="bookingDate">Дата посещения</label>
+          <input id="bookingDate" name="booking_date" type="date" required aria-describedby="err-date">
+          <span class="field-error" id="err-date"></span>
+        </div>
 
-<label>Время</label>
-<input type="time" name="booking_time" required>
+        <div class="field">
+          <label for="bookingTime">Время</label>
+          <input id="bookingTime" name="booking_time" type="time" min="09:00" max="21:00" step="900" required aria-describedby="err-time">
+          <span class="field-error" id="err-time"></span>
+        </div>
 
-<label>Количество гостей</label>
-<select name="quantity" required>
-<option value="">Выберите количество</option>
-<option value="1">1 человек</option>
-<option value="2">2 человека</option>
-<option value="3">3 человека</option>
-<option value="4">4 человека</option>
-<option value="5">5 человек</option>
-<option value="6">6 человек</option>
-<option value="7">7 человек</option>
-<option value="8">8 человек</option>
-<option value="9">9 человек</option>
-<option value="10">10 человек</option>
-</select>
+        <div class="field">
+          <label for="bookingGuests">Количество гостей</label>
+          <select id="bookingGuests" name="quantity" required aria-describedby="err-guests">
+            <option value="">Выберите количество</option>
+            <option value="1">1 человек</option>
+            <option value="2">2 человека</option>
+            <option value="3">3 человека</option>
+            <option value="4">4 человека</option>
+            <option value="5">5 человек</option>
+            <option value="6">6 человек</option>
+            <option value="7">7 человек</option>
+            <option value="8">8 человек</option>
+          </select>
+          <span class="field-error" id="err-guests"></span>
+        </div>
 
-<label>Дополнительные пожелания</label>
-<textarea name="description" placeholder="Ваш комментарий..." maxlength="200"></textarea>
+        <div class="field">
+          <label for="bookingComment">Дополнительные пожелания</label>
+          <textarea id="bookingComment" name="description" placeholder="Ваш комментарий..." maxlength="200" aria-describedby="comment-count err-comment"></textarea>
+          <span class="char-count" id="comment-count">0 / 200</span>
+          <span class="field-error" id="err-comment"></span>
+        </div>
 
-<button type="submit" class="btn">Забронировать столик</button>
-<p id="formMessage"></p>
-</form>
-</div>
+        <button type="submit" class="btn">Забронировать столик</button>
+        <p id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="form-note" id="bookingNote">Учебный проект. Данные формы не передаются.</p>
+    </div>
 
-<div class="rules">
-<h2>Правила бронирования</h2>
-<p>• Заполните все обязательные поля формы.</p>
-<p>• Укажите корректный номер телефона.</p>
-<p>• Выберите удобную дату и время посещения.</p>
-<p>• После отправки заявки дождитесь подтверждения.</p>
-</div>
-</section>
+    <div class="rules">
+      <h2 data-content="rules_title">Правила бронирования</h2>
+      <p data-content="rule1">• Заполните все обязательные поля формы.</p>
+      <p data-content="rule2">• Укажите корректный номер телефона.</p>
+      <p data-content="rule3">• Выберите удобную дату и время посещения.</p>
+      <p data-content="rule4">• После отправки заявки дождитесь подтверждения.</p>
+    </div>
+  </section>
+</main>
 
-<footer>© 2026 Зернышко</footer>
-<script src="script.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 Кофейня «Зёрнышко»</p>
+    <p>Москва, ул. Примерная, 12 · <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+    <p>Ежедневно с 09:00 до 22:00</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<script src="js/script.js?v=13"></script>
 </body>
 </html>

@@ -1,68 +1,85 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Контакты — Зернышко</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Кофейня Зёрнышко</title>
+  <meta name="description" content="Адрес, телефон, часы работы и карта кофейни «Зёрнышко».">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<header>
-<a class="logo" href="/">Зернышко<span>.</span></a>
-<nav>
-<a href="/">Главная</a>
-<a href="/menu">Меню</a>
-<a href="/about">О нас</a>
-<a href="/booking">Бронь</a>
-<a class="active" href="/contacts">Контакты</a>
-</nav>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Кофейня Зёрнышко — на главную">
+    <img src="images/logo.svg" alt="Логотип кофейни Зёрнышко" width="42" height="42">
+    <span class="logo-text">Зёрнышко<span class="logo-dot">.</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="booking.html">Бронь</a>
+    <a class="active" href="contacts.html" aria-current="page">Контакты</a>
+  </nav>
 </header>
 
-<section class="page-heading">
-<p class="subtitle">МЫ ВСЕГДА НА СВЯЗИ</p>
-<h1>Контакты</h1>
-<p>Будем рады видеть вас в нашей кофейне</p>
-</section>
+<main>
+  <section class="page-heading">
+    <p class="subtitle" data-content="page_subtitle">МЫ ВСЕГДА НА СВЯЗИ</p>
+    <h1 data-content="page_title">Контакты</h1>
+    <p data-content="page_desc">Будем рады видеть вас в нашей кофейне</p>
+  </section>
 
-<section class="section">
-<div class="cards">
-<div class="card">
-<div class="emoji">📍</div>
-<h3>Адрес</h3>
-<p>Укажите адрес вашей кофейни</p>
-</div>
-<div class="card">
-<div class="emoji">📞</div>
-<h3>Телефон</h3>
-<p>+7 (999) 123-45-67</p>
-</div>
-<div class="card">
-<div class="emoji">🕒</div>
-<h3>Часы работы</h3>
-<p>Ежедневно: 09:00–22:00</p>
-</div>
-</div>
+  <section class="section">
+    <div class="cards contact-cards">
+      <div class="card">
+        <div class="emoji">📍</div>
+        <h3>Адрес</h3>
+        <p data-content="address">Москва, ул. Примерная, 12 (5 минут от метро)</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📞</div>
+        <h3>Телефон</h3>
+        <p><a data-content="phone" href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+      </div>
+      <div class="card">
+        <div class="emoji">🕒</div>
+        <h3>Часы работы</h3>
+        <p data-content="hours">Ежедневно: 09:00–22:00</p>
+      </div>
+    </div>
 
-<div class="contact-map">
-<h2>Как нас найти?</h2>
-<iframe
-src="https://yandex.com/maps/?ll=10.854186%2C49.182076&z=4"
-width="100%" height="350"
-style="border:0"
-loading="lazy"
-title="Карта расположения кофейни">
-</iframe>
-</div>
+    <div class="contact-map">
+      <h2 data-content="map_title">Как нас найти?</h2>
+      <iframe
+        data-content-src="map_src"
+        src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&amp;z=16&amp;pt=37.617635,55.755814,pm2rdm"
+        title="Карта расположения кофейни Зёрнышко"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
 
-<div class="social">
-<h2>Мы в социальных сетях</h2>
-<a href="https://vk.com/" target="_blank">ВКонтакте</a>
-<a href="https://t.me/" target="_blank">Telegram</a>
-<a href="https://instagram.com/" target="_blank">Instagram</a>
-</div>
-</section>
+    <div class="social">
+      <h2 data-content="social_title">Мы в социальных сетях</h2>
+      <a data-content="social1_name" data-content-href="social1_url" href="https://vk.com/" target="_blank" rel="noopener">ВКонтакте</a>
+      <a data-content="social2_name" data-content-href="social2_url" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+      <a data-content="social3_name" data-content-href="social3_url" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+</main>
 
-<footer>© 2026 Зернышко</footer>
-<script src="script.js"></script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 Кофейня «Зёрнышко»</p>
+    <p>Москва, ул. Примерная, 12 · <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+    <p>Ежедневно с 09:00 до 22:00</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<script src="js/script.js?v=13"></script>
 </body>
 </html>
