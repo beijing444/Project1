@@ -1,61 +1,104 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>О нас — Зёрнышко</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас — Кофейня Зёрнышко</title>
+  <meta name="description" content="История кофейни «Зёрнышко», наша команда бариста и ценности.">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<header>
-<a class="logo" href="/">Зёрнышко<span>.</span></a>
-<nav>
-<a href="/">Главная</a>
-<a href="/menu">Меню</a>
-<a class="active" href="/about">О нас</a>
-<a href="/booking">Бронь</a>
-<a href="/contacts">Контакты</a>
-</nav>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Кофейня Зёрнышко — на главную">
+    <img src="images/logo.svg" alt="Логотип кофейни Зёрнышко" width="42" height="42">
+    <span class="logo-text">Зёрнышко<span class="logo-dot">.</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+    <a href="index.html">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a class="active" href="about.html" aria-current="page">О нас</a>
+    <a href="booking.html">Бронь</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
 </header>
 
-<section class="page-heading">
-<p class="subtitle">НАША ИСТОРИЯ</p>
-<h1>О кофейне Зёрнышко</h1>
-<p>Создаём место, куда хочется возвращаться</p>
-</section>
+<main>
+  <section class="page-heading">
+    <p class="subtitle" data-content="page_subtitle">НАША ИСТОРИЯ</p>
+    <h1 data-content="page_title">О кофейне Зёрнышко</h1>
+    <p data-content="page_desc">Создаём место, куда хочется возвращаться</p>
+  </section>
 
-<section class="section about">
-<img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900" alt="Интерьер кофейни">
-<div>
-<h2>Наша кофейня</h2>
-<p>Зёрнышко — это уютное пространство для любителей хорошего кофе.
-Мы верим, что даже небольшая чашка кофе способна сделать
-обычный день особенным.</p>
-<p>Наша главная цель — качественные напитки, вкусные десерты
-и тёплая атмосфера для каждого гостя.</p>
-</div>
-</section>
+  <section class="section about">
+    <div>
+      <h2 data-content="about_title">Наша кофейня</h2>
+      <p data-content="about_p1">«Зёрнышко» открылось в 2024 году как маленькая кофейня на 30 мест рядом с метро. Мы хотели создать место, где можно быстро выпить хороший кофе, поработать с ноутбуком или встретиться с друзьями.</p>
+      <p data-content="about_p2">Сегодня у нас работают три бариста, собственное меню завтраков и десертов, а также бронирование столиков онлайн. Мы рады каждому гостю и стараемся, чтобы обычный день стал немного лучше.</p>
+    </div>
+    <div class="about-gallery">
+      <img data-content-src="about_image1" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&amp;fit=crop&amp;w=900&amp;q=75" alt="Зал кофейни у окна" width="900" height="600">
+      <img data-content-src="about_image2" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&amp;fit=crop&amp;w=900&amp;q=75" alt="Барная стойка и кофейное оборудование" width="900" height="600">
+      <img data-content-src="about_image3" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&amp;fit=crop&amp;w=900&amp;q=75" alt="Уютный уголок с диваном и растениями" width="900" height="600">
+    </div>
+  </section>
 
-<section class="section">
-<p class="subtitle">ЛЮДИ Зёрнышко</p>
-<h2>Наша команда</h2>
-<div class="cards">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600" alt="Руководитель">
-<h3>Александр</h3><p>Руководитель проекта</p>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600" alt="Бариста">
-<h3>Анна</h3><p>Главный бариста</p>
-</div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600" alt="Кондитер">
-<h3>Максим</h3><p>Кондитер</p>
-</div>
-</div>
-</section>
+  <section class="section section-alt">
+    <p class="subtitle" data-content="values_subtitle">НАШИ ПРИНЦИПЫ</p>
+    <h2 data-content="values_title">Ценности кофейни</h2>
+    <div class="values">
+      <article class="value">
+        <span class="value-num">01</span>
+        <h3 data-content="value1_title">Качество в каждой чашке</h3>
+        <p data-content="value1_text">Свежая обжарка, проверенные поставщики и рецепты, которые мы оттачиваем каждый день.</p>
+      </article>
+      <article class="value">
+        <span class="value-num">02</span>
+        <h3 data-content="value2_title">Забота о гостях</h3>
+        <p data-content="value2_text">Поможем выбрать напиток, учтём пожелания и всегда встретим с улыбкой.</p>
+      </article>
+      <article class="value">
+        <span class="value-num">03</span>
+        <h3 data-content="value3_title">Место для всех</h3>
+        <p data-content="value3_text">У нас удобно учиться, работать, встречаться с друзьями и просто отдыхать.</p>
+      </article>
+    </div>
+  </section>
 
-<footer>© 2026 Зёрнышко</footer>
-<script src="script.js"></script>
+  <section class="section">
+    <p class="subtitle" data-content="team_subtitle">ЛЮДИ «ЗЁРНЫШКО»</p>
+    <h2 data-content="team_title">Наша команда</h2>
+    <div class="cards">
+      <div class="card">
+        <img data-content-src="team1_image" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=700&amp;q=75" alt="Александр, руководитель кофейни" width="600" height="700">
+        <h3 data-content="team1_name">Александр</h3>
+        <p data-content="team1_role">Руководитель кофейни</p>
+      </div>
+      <div class="card">
+        <img data-content-src="team2_image" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=700&amp;q=75" alt="Анна, главный бариста" width="600" height="700">
+        <h3 data-content="team2_name">Анна</h3>
+        <p data-content="team2_role">Главный бариста</p>
+      </div>
+      <div class="card">
+        <img data-content-src="team3_image" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;crop=faces&amp;w=600&amp;h=700&amp;q=75" alt="Максим, бариста и кондитер" width="600" height="700">
+        <h3 data-content="team3_name">Максим</h3>
+        <p data-content="team3_role">Бариста и кондитер</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 Кофейня «Зёрнышко»</p>
+    <p>Москва, ул. Примерная, 12 · <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+    <p>Ежедневно с 09:00 до 22:00</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<script src="js/script.js?v=13"></script>
 </body>
 </html>

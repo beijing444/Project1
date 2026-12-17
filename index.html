@@ -4,58 +4,127 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кофейня Зёрнышко — Главная</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="Кофейня «Зёрнышко»: свежий кофе, десерты и уютная атмосфера. Посмотрите меню и забронируйте столик онлайн.">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<header>
-  <a class="logo" href="/">Зернышко<span>.</span></a>
-  <nav>
-    <a class="active" href="/">Главная</a>
-    <a href="/menu">Меню</a>
-    <a href="/about">О нас</a>
-    <a href="/booking">Бронь</a>
-    <a href="/contacts">Контакты</a>
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Кофейня Зёрнышко — на главную">
+    <img src="images/logo.svg" alt="Логотип кофейни Зёрнышко" width="42" height="42">
+    <span class="logo-text">Зёрнышко<span class="logo-dot">.</span></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="siteNav">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="site-nav" id="siteNav" aria-label="Основная навигация">
+    <a class="active" href="index.html" aria-current="page">Главная</a>
+    <a href="menu.html">Меню</a>
+    <a href="about.html">О нас</a>
+    <a href="booking.html">Бронь</a>
+    <a href="contacts.html">Контакты</a>
   </nav>
 </header>
 
-<section class="hero">
-  <div class="hero-content">
-    <p class="subtitle">ВАШЕ МЕСТО УЮТА</p>
-    <h1>Кофе, который<br>делает день лучше</h1>
-    <p>Наслаждайтесь ароматным кофе, вкусными десертами
-    и атмосферой настоящего уюта.</p>
-    <a href="/menu" class="btn">Посмотреть меню</a>
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="subtitle" data-content="hero_subtitle">КОФЕЙНЯ «ЗЁРНЫШКО»</p>
+      <h1 data-content-html="hero_title">Кофе, который<br>делает день лучше</h1>
+      <p data-content="hero_text">Наслаждайтесь ароматным кофе, вкусными десертами и атмосферой настоящего уюта.</p>
+      <div class="hero-actions">
+        <a href="booking.html" class="btn" data-content="hero_button">Забронировать столик</a>
+        <a href="menu.html" class="btn btn-ghost">Смотреть меню</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="subtitle" data-content="advantages_subtitle">ПОЧЕМУ МЫ?</p>
+    <h2 data-content="advantages_title">Преимущества нашей кофейни</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji" data-content="adv1_emoji">☕</div>
+        <h3 data-content="adv1_title">Качественный кофе</h3>
+        <p data-content="adv1_text">Отборные кофейные зёрна и профессиональное приготовление.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" data-content="adv2_emoji">🥐</div>
+        <h3 data-content="adv2_title">Свежие десерты</h3>
+        <p data-content="adv2_text">Вкусная выпечка и десерты для прекрасного настроения.</p>
+      </div>
+      <div class="card">
+        <div class="emoji" data-content="adv3_emoji">🪴</div>
+        <h3 data-content="adv3_title">Уютная атмосфера</h3>
+        <p data-content="adv3_text">Место, где приятно встречаться, отдыхать и работать.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <p class="subtitle" data-content="popular_subtitle">ВЫБОР ГОСТЕЙ</p>
+    <h2 data-content="popular_title">Популярное в меню</h2>
+    <p class="section-intro" data-content="popular_desc">Три позиции, которые заказывают чаще всего.</p>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Капучино с молочной пенкой" width="600" height="420">
+        <h3>Капучино</h3>
+        <p>Классический эспрессо с бархатной молочной пенкой.</p>
+        <b>220 ₽</b>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Кусок сливочного чизкейка" width="600" height="420">
+        <h3>Чизкейк</h3>
+        <p>Нежный сливочный чизкейк на песочной основе.</p>
+        <b>260 ₽</b>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&amp;fit=crop&amp;w=600&amp;q=75" alt="Слоёный круассан" width="600" height="420">
+        <h3>Круассан</h3>
+        <p>Слоёный круассан с хрустящей корочкой.</p>
+        <b>180 ₽</b>
+      </div>
+    </div>
+    <p class="section-link"><a class="btn btn-ghost" href="menu.html">Смотреть всё меню</a></p>
+  </section>
+
+  <section class="section">
+    <p class="subtitle" data-content="reviews_subtitle">ОТЗЫВЫ</p>
+    <h2 data-content="reviews_title">Гости о нашей кофейне</h2>
+    <p class="section-intro">Тексты отзывов — примеры для учебного проекта.</p>
+    <div class="reviews">
+      <article class="review">
+        <span class="review-badge">Пример отзыва</span>
+        <p data-content="review1_text">Очень уютное место: удобно работать с ноутбуком, а капучино здесь один из лучших в районе.</p>
+        <div class="review-author"><span>А</span><p data-content="review1_name">Анна, студентка</p></div>
+      </article>
+      <article class="review">
+        <span class="review-badge">Пример отзыва</span>
+        <p data-content="review2_text">Забегаю перед парами за сырниками и латте. Всегда быстро и приветливо.</p>
+        <div class="review-author"><span>М</span><p data-content="review2_name">Максим, офисный сотрудник</p></div>
+      </article>
+      <article class="review">
+        <span class="review-badge">Пример отзыва</span>
+        <p data-content="review3_text">Бронировали столик на день рождения — помогли всё организовать, атмосфера тёплая.</p>
+        <div class="review-author"><span>О</span><p data-content="review3_name">Ольга, гостья</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="banner">
+    <h2 data-content="banner_title">Время для чашечки кофе!</h2>
+    <a href="booking.html" class="btn" data-content="banner_button">Забронировать столик</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 Кофейня «Зёрнышко»</p>
+    <p>Москва, ул. Примерная, 12 · <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+    <p>Ежедневно с 09:00 до 22:00</p>
   </div>
-</section>
+</footer>
 
-<section class="section">
-  <p class="subtitle">ПОЧЕМУ МЫ?</p>
-  <h2>Преимущества нашей кофейни</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="emoji">☕</div>
-      <h3>Качественный кофе</h3>
-      <p>Отборные кофейные зёрна и профессиональное приготовление.</p>
-    </div>
-    <div class="card">
-      <div class="emoji">🥐</div>
-      <h3>Свежие десерты</h3>
-      <p>Вкусная выпечка и десерты для прекрасного настроения.</p>
-    </div>
-    <div class="card">
-      <div class="emoji">🪴</div>
-      <h3>Уютная атмосфера</h3>
-      <p>Место, где приятно встречаться, отдыхать и работать.</p>
-    </div>
-  </div>
-</section>
-
-<section class="banner">
-  <h2>Время для чашечки кофе!</h2>
-  <a href="/booking" class="btn">Забронировать столик</a>
-</section>
-
-<footer>© 2026 Зёрнышко. Все права защищены.</footer>
-<script src="script.js"></script>
+<button class="to-top" id="toTop" type="button" aria-label="Наверх">↑</button>
+<script src="js/script.js?v=13"></script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Фотография временно недоступна">
+  <rect width="600" height="420" fill="#EFEDE2"/>
+  <circle cx="300" cy="196" r="112" fill="#DCE4D8"/>
+  <path d="M232 160h112v76a44 44 0 0 1-44 44h-24a44 44 0 0 1-44-44z" fill="#1F372C"/>
+  <path d="M344 178h24a30 30 0 0 1 0 60h-24" fill="none" stroke="#1F372C" stroke-width="16" stroke-linecap="round"/>
+  <path d="M268 128c-10-14 10-24 0-38M300 128c-10-14 10-24 0-38M332 128c-10-14 10-24 0-38" fill="none" stroke="#B08154" stroke-width="9" stroke-linecap="round"/>
+  <rect x="238" y="296" width="124" height="10" rx="5" fill="#8AA892"/>
+  <text x="300" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#5C6B60">Фото недоступно</text>
+</svg>
