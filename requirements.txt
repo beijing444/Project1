@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+pydantic
+# чтобы установить:  pip install -r requirements.txt
