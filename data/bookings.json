@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "name": "Дима",
+    "phone": "+79612562121",
+    "booking_date": "2026-12-13",
+    "booking_time": "16:30:00",
+    "quantity": 2,
+    "description": ""
+  }
+]
