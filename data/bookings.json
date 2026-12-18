@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Проверка",
+    "phone": "+79991234567",
+    "booking_date": "2026-12-20",
+    "booking_time": "12:00:00",
+    "quantity": 2,
+    "description": "Тест записи"
+  },
+  {
+    "id": 2,
+    "name": "qweqw",
+    "phone": "+7 (000) 123-12-33",
+    "booking_date": "2026-12-22",
+    "booking_time": "20:05:00",
+    "quantity": 3,
+    "description": ""
+  }
+]
