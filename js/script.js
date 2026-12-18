@@ -298,12 +298,9 @@ function initBookingForm() {
   const submitButton = form.querySelector('button[type="submit"]');
   let bookingSubmitting = false;
 
-  detectBookingApi().then((available) => {
-    if (!note) return;
-    note.textContent = available
-      ? 'Учебный проект. Бронь сохраняется на сервере в data/bookings.json.'
-      : 'Учебный проект. Данные формы не передаются.';
-  });
+  if (note) {
+    note.textContent = 'Учебный проект. Бронь сохраняется на сервере в data/bookings.json.';
+  }
 
   const today = new Date();
   const maxDate = new Date(today);
@@ -449,7 +446,7 @@ function initBookingForm() {
       [nameInput, phoneInput, dateInput, timeInput, guestsInput, commentInput].forEach(clearError);
     };
 
-    const canSave = await detectBookingApi();
+    const canSave = true;
     if (!canSave) {
       message.textContent = successText;
       message.classList.add('success');
