@@ -5,9 +5,9 @@
 
 ## Как запустить
 1. Клонирование репозитория
-```git clone https://github.com/beijing444/Project1.git```
-2. Переход в директорию Project1
-```cd Project1```
+```git clone https://github.com/beijing444/zernyshko.git```
+2. Переход в директорию zernyshko
+```cd zernyshko```
 3. Установка зависимостей
 ```pip install -r requirements.txt```
 
