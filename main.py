@@ -42,15 +42,19 @@ class CreateBooking(BaseModel):
 def read_json(path): # читает файл и преобразует текст и питон объект
     if not path.exists():
         path.write_text("[]", encoding="utf-8")
+    if not path.read_text(encoding="utf-8").strip():
+        path.write_text("[]", encoding="utf-8")
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         raise HTTPException(500, f"Ошибка JSON-файла {path.name}: {exc}")
 
 def write_json(path, data): # чисто для записи данных в json
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    tmp.replace(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
 
 def next_id(items): # для айди, ищет свободное айди
     return max((int(item.get("id", 0)) for item in items), default=0) + 1
@@ -134,6 +138,10 @@ def page(file_name: str):
 @app.get("/")
 def index():
     return page("index.html")
+
+@app.get("/index.html") # добавил чтобы с других страниц можно было перейти на главную
+def index_html():
+    return page("index.html")
 # все остальные ручки для открытие страниц
 @app.get("/menu.html")
 def menu():
@@ -187,14 +195,14 @@ def product(data, product_id):
         "stock": data.stock,
     }
 
-@app.get("/json/menu")
+@app.get("/api/menu")
 def get_menu():
     with JSON_LOCK:
         data = read_json(PRODUCTS_FILE)
     order = {"Кофе": 0, "Чай": 1, "Десерты": 2, "Завтраки": 3}
     return sorted(data, key=lambda item: (order.get(item.get("category", ""), 99), item.get("id", 0)))
 
-@app.get("/json/menu/{product_id}")
+@app.get("/api/menu/{product_id}")
 def get_menu_item(product_id: int):
     with JSON_LOCK:
         item = next((row for row in read_json(PRODUCTS_FILE) if row.get("id") == product_id), None)
@@ -202,7 +210,7 @@ def get_menu_item(product_id: int):
         raise HTTPException(404, "Товар не найден")
     return item
 
-@app.post("/json/menu")
+@app.post("/api/menu")
 def add_menu(menu_item: CreateMenu):
     with JSON_LOCK:
         data = read_json(PRODUCTS_FILE)
@@ -211,7 +219,7 @@ def add_menu(menu_item: CreateMenu):
         write_json(PRODUCTS_FILE, data)
     return {"message": "Товар успешно добавлен", "product": item}
 
-@app.delete("/json/menu/{product_id}")
+@app.delete("/api/menu/{product_id}")
 def delete_menu(product_id: int):
     with JSON_LOCK:
         data = read_json(PRODUCTS_FILE)
@@ -221,12 +229,12 @@ def delete_menu(product_id: int):
         write_json(PRODUCTS_FILE, new_data)
     return {"message": "Товар удалён"}
 
-@app.get("/json/content")
+@app.get("/api/content")
 def get_content():
     with JSON_LOCK:
         return read_content()
 
-@app.get("/json/content/{page_name}")
+@app.get("/api/content/{page_name}")
 def get_page_content(page_name: str):
     with JSON_LOCK:
         data = read_content()
@@ -259,4 +267,4 @@ def update_page_content(page_name: str, payload: Dict[str, Any]):
 
 #конструкция для запуска напрямую можно и через цмд запускать
 if __name__ == ("__main__"):
-    uvicorn.run("main:app", port= 8081, reload=True)
+    uvicorn.run("main:app", host="127.0.0.1", port=8082, reload=False)
