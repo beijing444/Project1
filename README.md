@@ -41,7 +41,6 @@ zernyshko/
 ├── docs/
 │   ├── test-report.docx  # отчёт о тестировании
 │   ├── presentation.pdf  # презентация, 10 слайдов
-│   └── presentation.pptx # редактируемый исходник презентации
 ├── main.py               # FastAPI: страницы, меню, контент, бронирования
 ├── requirements.txt
 └── README.md
