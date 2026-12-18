@@ -39,7 +39,6 @@ zernyshko/
 │   ├── content.json      # редактируемые тексты страниц
 │   └── bookings.json     # создаётся API при бронировании через backend
 ├── docs/
-│   ├── maket.pdf         # макет / wireframes пяти страниц
 │   ├── test-report.docx  # отчёт о тестировании
 │   ├── presentation.pdf  # презентация, 10 слайдов
 │   └── presentation.pptx # редактируемый исходник презентации
